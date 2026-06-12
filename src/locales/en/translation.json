@@ -1,0 +1,360 @@
+{
+  "translation": {
+    "app": {
+      "name": "Hanasaku",
+      "tagline": "Track your bloom 🌸",
+      "subtitle": "花咲く — Flowers Blooming"
+    },
+    "nav": {
+      "home": "Home",
+      "calendar": "Calendar",
+      "log": "Daily Log",
+      "insights": "Insights",
+      "medications": "Medications",
+      "learn": "Learn",
+      "wellness": "Wellness",
+      "settings": "Settings",
+      "partner": "Partner",
+      "history": "History"
+    },
+    "auth": {
+      "login": "Login",
+      "signup": "Sign Up",
+      "logout": "Logout",
+      "email": "Email Address",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "forgotPassword": "Forgot password?",
+      "noAccount": "Don't have an account?",
+      "hasAccount": "Already have an account?",
+      "loginTitle": "Welcome back 🌸",
+      "signupTitle": "Join Hanasaku 🌸",
+      "chooseAccountType": "How will you use Hanasaku?",
+      "primaryAccount": "I want to track my cycle",
+      "primaryDesc": "Full access to cycle tracking, insights, calendar & more",
+      "partnerAccount": "I'm a partner or caregiver",
+      "partnerDesc": "I don't need tracking — I'll view my partner's data",
+      "errors": {
+        "invalidEmail": "Please enter a valid email address",
+        "weakPassword": "Password must be at least 8 characters",
+        "passwordMismatch": "Passwords do not match",
+        "loginFailed": "Login failed. Please check your credentials.",
+        "signupFailed": "Signup failed. Please try again.",
+        "emailTaken": "This email is already registered"
+      }
+    },
+    "profile": {
+      "setup": "Set Up Your Profile",
+      "name": "Your Name",
+      "dob": "Date of Birth",
+      "avatar": "Profile Picture",
+      "cycleLength": "Average Cycle Length (days)",
+      "periodDuration": "Average Period Duration (days)",
+      "lastPeriod": "Last Period Start Date",
+      "flowPreference": "Flow Intensity",
+      "conditions": "Known Conditions",
+      "language": "Preferred Language",
+      "conditionOptions": {
+        "pcos": "PCOS",
+        "endometriosis": "Endometriosis",
+        "fibroids": "Fibroids",
+        "thyroid": "Thyroid Disorder",
+        "anemia": "Anemia",
+        "none": "None"
+      },
+      "flow": {
+        "light": "Light",
+        "medium": "Medium",
+        "heavy": "Heavy"
+      }
+    },
+    "dashboard": {
+      "title": "Your Cycle Dashboard",
+      "currentPhase": "Current Phase",
+      "daysUntilPeriod": "Days Until Next Period",
+      "cycleDay": "Cycle Day",
+      "fertileWindow": "Fertile Window",
+      "ovulationDay": "Ovulation Day",
+      "todaysMedications": "Today's Medications",
+      "noMedications": "No medications scheduled today",
+      "welcomeBack": "Welcome back",
+      "onlineNow": "ONLINE",
+      "mood": "Mood",
+      "recentSymptoms": "Recent Symptoms"
+    },
+    "calendar": {
+      "title": "Cycle Calendar",
+      "today": "Today",
+      "month": "Month",
+      "week": "Week",
+      "legend": {
+        "period": "Period",
+        "fertile": "Fertile Window",
+        "ovulation": "Ovulation",
+        "pms": "PMS Window",
+        "safe": "Safe Day"
+      }
+    },
+    "log": {
+      "title": "Daily Log",
+      "flow": "Flow",
+      "mood": "Mood",
+      "symptoms": "Symptoms",
+      "notes": "Notes",
+      "cervicalMucus": "Cervical Mucus",
+      "bbt": "Basal Body Temp (°C)",
+      "save": "Save Log",
+      "saved": "Log saved! 🌸",
+      "noFlow": "No flow",
+      "mucusTypes": {
+        "dry": "Dry",
+        "sticky": "Sticky",
+        "creamy": "Creamy",
+        "watery": "Watery",
+        "egg_white": "Egg White"
+      },
+      "symptoms": {
+        "cramps": "Cramps",
+        "bloating": "Bloating",
+        "headache": "Headache",
+        "fatigue": "Fatigue",
+        "backPain": "Back Pain",
+        "breastTenderness": "Breast Tenderness",
+        "moodSwings": "Mood Swings",
+        "acne": "Acne",
+        "insomnia": "Insomnia",
+        "nausea": "Nausea",
+        "hotFlashes": "Hot Flashes",
+        "spotting": "Spotting"
+      }
+    },
+    "insights": {
+      "title": "Your Insights",
+      "cycleLengthTrend": "Cycle Length Trend",
+      "avgCycleLength": "Average Cycle Length",
+      "avgPeriodDuration": "Average Period Duration",
+      "commonSymptoms": "Most Common Symptoms",
+      "moodPatterns": "Mood Patterns",
+      "cycles": "cycles",
+      "days": "days",
+      "notEnoughData": "Log at least 3 cycles to see insights 🌸"
+    },
+    "medications": {
+      "title": "Medications & Supplements",
+      "add": "Add Medication",
+      "name": "Medication Name",
+      "dosage": "Dosage",
+      "frequency": "Frequency",
+      "reminderTime": "Reminder Time",
+      "notes": "Notes",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "cyclePhase": "Cycle Phase",
+      "taken": "Taken ✅",
+      "skip": "Skip",
+      "frequencies": {
+        "daily": "Daily",
+        "specific_days": "Specific Days",
+        "cycle_phase": "Cycle Phase-Based"
+      },
+      "phases": {
+        "menstrual": "Menstrual Phase",
+        "follicular": "Follicular Phase",
+        "ovulation": "Ovulation Phase",
+        "luteal": "Luteal Phase"
+      }
+    },
+    "partner": {
+      "title": "Partner Access",
+      "sendRequest": "Send Partner Request",
+      "partnerEmail": "Partner's Email",
+      "permissionLevel": "Permission Level",
+      "viewOnly": "View Only",
+      "fullInsights": "Full Insights",
+      "permissions": {
+        "view_only": "View Only — sees cycle predictions and current phase",
+        "full_insights": "Full Insights — sees symptoms, moods, fertile window & history"
+      },
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "revoke": "Revoke Access",
+      "lastAccessed": "Last viewed",
+      "noPartnerAccount": "No Hanasaku account found with this email. Ask your partner to sign up as a Partner Account first 🌸",
+      "requestSent": "Partner request sent! 🌸",
+      "partnerHome": {
+        "title": "Partner Home 🌸",
+        "waiting": "Your dashboard is waiting 🌸",
+        "waitingDesc": "Ask your partner to send you an access request from their Hanasaku account",
+        "pendingRequests": "Pending Requests",
+        "accept": "Accept",
+        "decline": "Decline",
+        "invitedYou": "has invited you to view their cycle 🌸",
+        "noRequests": "No pending requests"
+      },
+      "dashboard": {
+        "title": "Partner Dashboard",
+        "currentPhase": "Current Phase",
+        "daysUntilPeriod": "Days Until Next Period",
+        "supportTip": "How to support her",
+        "currentMood": "Current Mood",
+        "recentSymptoms": "Recent Symptoms"
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "theme": "Color Theme",
+      "language": "Language",
+      "tracking": "Tracking Preferences",
+      "fertilityToggle": "Fertility Tracking 🌿",
+      "fertilityDesc": "Track your fertile window, ovulation day, and get fertility-related insights. You can turn this off at any time.",
+      "notifications": "Notifications",
+      "notifPeriod": "Period reminder (2 days before)",
+      "notifFertile": "Fertile window starting",
+      "notifDailyLog": "Daily log reminder",
+      "notifMedications": "Medication reminders",
+      "partnerAccess": "Partner Access",
+      "importData": "Import Data",
+      "exportData": "Export Data",
+      "myHistory": "My Cycle History",
+      "themes": {
+        "sakura": "🌸 Sakura Pink",
+        "grape": "💜 Cyber Grape",
+        "matrix": "💚 Matrix Green"
+      }
+    },
+    "history": {
+      "title": "My Cycle History",
+      "addCycle": "Add Past Cycle",
+      "editCycle": "Edit Cycle",
+      "deleteCycle": "Delete",
+      "datesOnly": "Dates only",
+      "fullLog": "Full log",
+      "noHistory": "No cycles recorded yet. Start tracking! 🌸",
+      "startDate": "Period Start",
+      "endDate": "Period End",
+      "wizard": {
+        "title": "Tell Hanasaku Your History 🌸",
+        "howFarBack": "How far back would you like to go?",
+        "last3": "Last 3 months",
+        "last6": "Last 6 months",
+        "last12": "Last 1 year",
+        "last24": "Last 2 years",
+        "manual": "I'll enter manually",
+        "quickEntry": "Quick Cycle Entry",
+        "tapStartDate": "Tap the day your period started each month",
+        "reviewTitle": "Review & Confirm",
+        "cyclesAdded": "cycles added",
+        "covering": "covering the last",
+        "saveStart": "Save & Start Tracking",
+        "saved": "History saved! Let's bloom 🌸"
+      }
+    },
+    "import": {
+      "title": "Import Data",
+      "clue": "Import from Clue (JSON)",
+      "flo": "Import from Flo (CSV)",
+      "apple": "Import from Apple Health (XML)",
+      "csv": "Import Generic CSV",
+      "downloadTemplate": "Download CSV Template",
+      "preview": "Preview Import",
+      "confirm": "Confirm Import",
+      "importing": "Importing...",
+      "success": "imported",
+      "duplicates": "duplicates skipped",
+      "errors": "errors",
+      "howToExport": "How to export from"
+    },
+    "export": {
+      "title": "Export Data",
+      "csv": "Export as CSV (ZIP)",
+      "pdf": "Export as PDF (Doctor Report)",
+      "dateRange": "Date Range",
+      "last3": "Last 3 months",
+      "last6": "Last 6 months",
+      "last12": "Last 1 year",
+      "allTime": "All time",
+      "custom": "Custom range",
+      "include": "Include in export",
+      "cycles": "Cycles",
+      "dailyLogs": "Daily Logs",
+      "medications": "Medications",
+      "profileInfo": "Profile Info",
+      "generating": "Generating...",
+      "download": "Download"
+    },
+    "education": {
+      "title": "Learn with Hanasaku",
+      "subtitle": "Understanding your body 🌸",
+      "articles": {
+        "whatIsCycle": "What is a Menstrual Cycle?",
+        "fourPhases": "The 4 Phases of Your Cycle",
+        "fertilityOvulation": "Fertility & Ovulation",
+        "pms": "Understanding PMS",
+        "pcos": "PCOS Awareness",
+        "endometriosis": "Endometriosis Awareness",
+        "hormones": "Hormones Explained",
+        "whenToSeeDoctor": "When to See a Doctor"
+      }
+    },
+    "wellness": {
+      "title": "Feel Better 🌿",
+      "painRelief": "Period Pain Relief",
+      "exercise": "Exercise by Phase",
+      "nutrition": "Nutrition by Phase",
+      "mentalHealth": "Mood & Mental Health",
+      "sleep": "Sleep Tips During PMS",
+      "forYourPhase": "Tips for your current phase"
+    },
+    "phases": {
+      "menstrual": "Menstrual Phase",
+      "follicular": "Follicular Phase",
+      "ovulation": "Ovulation Phase",
+      "luteal": "Luteal Phase",
+      "unknown": "Unknown"
+    },
+    "common": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirm": "Confirm",
+      "loading": "Loading...",
+      "error": "Something went wrong 🥀",
+      "success": "Done! 🌸",
+      "back": "Back",
+      "next": "Next",
+      "skip": "Skip",
+      "days": "days",
+      "day": "day",
+      "optional": "optional",
+      "required": "required",
+      "or": "or",
+      "and": "and",
+      "yes": "Yes",
+      "no": "No",
+      "submit": "Submit",
+      "continue": "Continue",
+      "finish": "Finish",
+      "viewAll": "View All",
+      "noData": "No data yet 🌱"
+    },
+    "notifications": {
+      "periodDue": "Your period is due in 2 days! 🌸",
+      "fertileWindow": "Your fertile window is starting today ✿",
+      "dailyLogReminder": "Don't forget to log today! 📝",
+      "medicationReminder": "Time to take"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notFound": "Page not found 🥀",
+      "unauthorized": "You need to be logged in for this.",
+      "network": "Network error. Check your connection."
+    },
+    "404": {
+      "title": "Lost in the garden 🥀",
+      "message": "This page doesn't exist in our world",
+      "back": "Return to Hanasaku"
+    }
+  }
+}

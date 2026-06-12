@@ -1,0 +1,15 @@
+{
+  "translation": {
+    "app": { "name": "Hanasaku", "tagline": "अपने खिलने को ट्रैक करें 🌸", "subtitle": "花咲く — फूल खिलना" },
+    "nav": { "home": "होम", "calendar": "कैलेंडर", "log": "दैनिक लॉग", "insights": "विश्लेषण", "medications": "दवाइयाँ", "learn": "सीखें", "wellness": "स्वास्थ्य", "settings": "सेटिंग्स", "partner": "साथी", "history": "इतिहास" },
+    "auth": { "login": "लॉगिन", "signup": "साइन अप", "logout": "लॉगआउट", "email": "ईमेल पता", "password": "पासवर्ड", "confirmPassword": "पासवर्ड की पुष्टि करें", "forgotPassword": "पासवर्ड भूल गए?", "noAccount": "खाता नहीं है?", "hasAccount": "पहले से खाता है?", "loginTitle": "वापस स्वागत है 🌸", "signupTitle": "Hanasaku में शामिल हों 🌸", "chooseAccountType": "आप Hanasaku का उपयोग कैसे करेंगे?", "primaryAccount": "मैं अपना चक्र ट्रैक करना चाहती हूँ", "primaryDesc": "चक्र ट्रैकिंग, अंतर्दृष्टि, कैलेंडर और अधिक तक पूर्ण पहुँच", "partnerAccount": "मैं साथी या देखभाल करने वाला हूँ", "partnerDesc": "मुझे ट्रैकिंग की जरूरत नहीं - मैं अपने साथी का डेटा देखूँगा/गी" },
+    "dashboard": { "title": "आपका चक्र डैशबोर्ड", "currentPhase": "वर्तमान चरण", "daysUntilPeriod": "अगले पीरियड तक दिन", "cycleDay": "चक्र दिन", "fertileWindow": "उपजाऊ खिड़की", "ovulationDay": "ओव्यूलेशन दिन", "todaysMedications": "आज की दवाइयाँ", "welcomeBack": "वापस स्वागत है", "onlineNow": "ऑनलाइन" },
+    "phases": { "menstrual": "मासिक धर्म चरण", "follicular": "फॉलिकुलर चरण", "ovulation": "ओव्यूलेशन चरण", "luteal": "ल्यूटियल चरण", "unknown": "अज्ञात" },
+    "common": { "save": "सहेजें", "cancel": "रद्द करें", "edit": "संपादित करें", "delete": "हटाएं", "loading": "लोड हो रहा है...", "error": "कुछ गलत हुआ 🥀", "success": "हो गया! 🌸", "back": "वापस", "next": "अगला", "days": "दिन", "noData": "अभी तक कोई डेटा नहीं 🌱" },
+    "settings": { "title": "सेटिंग्स", "theme": "रंग थीम", "language": "भाषा", "fertilityToggle": "प्रजनन ट्रैकिंग 🌿", "fertilityDesc": "अपनी उपजाऊ खिड़की, ओव्यूलेशन दिन ट्रैक करें। आप इसे किसी भी समय बंद कर सकती हैं।", "themes": { "sakura": "🌸 सकुरा पिंक", "grape": "💜 साइबर ग्रेप", "matrix": "💚 मैट्रिक्स ग्रीन" } },
+    "education": { "title": "Hanasaku के साथ सीखें", "subtitle": "अपने शरीर को समझें 🌸" },
+    "wellness": { "title": "बेहतर महसूस करें 🌿" },
+    "errors": { "generic": "कुछ गलत हुआ। कृपया पुनः प्रयास करें।", "notFound": "पृष्ठ नहीं मिला 🥀" },
+    "404": { "title": "बगीचे में खो गए 🥀", "message": "यह पृष्ठ हमारी दुनिया में मौजूद नहीं है", "back": "Hanasaku पर वापस जाएं" }
+  }
+}
