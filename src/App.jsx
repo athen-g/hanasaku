@@ -663,7 +663,7 @@ function App() {
             </div>
             <div className="box fertility-data-box">
               <div className="boxhdr">🌿 Fertility Data <span className="right" style={{ fontSize: '.72rem', color: 'rgba(255,255,255,.7)' }}>Fertility tracking {fertilityTracking ? 'ON' : 'OFF'}</span></div>
-              <div className="body" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }} className="fertility-log-fields">
+              <div className="body fertility-log-fields" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
                 <div className="fertility-field">
                   <label style={{ display: 'block', marginBottom: '5px', fontSize: '.8rem', color: 'var(--muted)' }}>BBT (°C) <span style={{ fontSize: '.68rem' }}>(optional · 35–42°C)</span></label>
                   <input className="inp" type="number" step="0.01" placeholder="36.60" value={bbt} onChange={(e) => setBbt(e.target.value)} />
@@ -730,7 +730,7 @@ function App() {
             </div>
             <div className="box symptoms-chart-box">
               <div className="boxhdr">🩺 Most Common Symptoms</div>
-              <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }} className="sym-chart-rows">
+              <div className="body sym-chart-rows" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {[
                   ['Cramps', 68], ['Fatigue', 54], ['Bloating', 47], ['Headache', 38], ['Mood Swings', 32], ['Back Pain', 22]
                 ].map(([name, pct]) => (
@@ -746,7 +746,7 @@ function App() {
             </div>
             <div className="box mood-chart-box">
               <div className="boxhdr">😊 Mood Patterns</div>
-              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} className="mood-chips-container">
+              <div className="body mood-chips-container" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {[
                   ['🥰', 18], ['😌', 14], ['😊', 12], ['😴', 9], ['😤', 7], ['😰', 5]
                 ].map(([m, c]) => (
@@ -803,7 +803,7 @@ function App() {
 
             <div className="box meds-list-box">
               <div className="boxhdr">💊 All Medications <span className="right">3 total</span></div>
-              <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }} className="all-meds-container">
+              <div className="body all-meds-container" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <div style={{ border: '2px solid var(--acc)', borderRadius: '4px', padding: '11px', background: 'var(--inp)', boxShadow: '0 0 6px var(--glow)' }} className="med-list-card">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }} className="med-card-row">
                     <div>
@@ -874,7 +874,7 @@ function App() {
                 </div>
                 <div className="box sent-requests-box">
                   <div className="boxhdr">📋 Sent Requests</div>
-                  <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }} className="sent-requests-list">
+                  <div className="body sent-requests-list" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px', border: '1px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)' }} className="request-list-item">
                       <div>
                         <div style={{ color: 'var(--acc)', fontSize: '.9rem' }} className="request-name">Arjun Mehta</div>
@@ -999,7 +999,7 @@ function App() {
             <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', marginBottom: '12px' }}>📤 Export Data</h1>
             <div className="box export-range-box">
               <div className="boxhdr">📅 Date Range</div>
-              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} className="export-chips-container">
+              <div className="body export-chips-container" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {['Last 3 months', 'Last 6 months', 'Last 1 year', 'All time', 'Custom range'].map(r => (
                   <button
                     key={r}
@@ -1014,7 +1014,7 @@ function App() {
             </div>
             <div className="box export-includes-box">
               <div className="boxhdr">☑️ Include in Export</div>
-              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} className="export-chips-container">
+              <div className="body export-chips-container" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {['Cycles', 'Daily Logs', 'Medications', 'Profile Info'].map(item => {
                   const isOn = exportIncludes.includes(item);
                   return (
@@ -1223,7 +1223,7 @@ function App() {
             {/* Color Theme */}
             <div className="box theme-selector-box">
               <div className="boxhdr">🎨 Color Theme</div>
-              <div className="body" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }} className="theme-btn-row">
+              <div className="body theme-btn-row" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <button className={theme === 'sakura' ? 'btn' : 'btn ghost'} onClick={() => setTheme('sakura')}>🌸 Sakura Pink</button>
                 <button className={theme === 'grape' ? 'btn' : 'btn ghost'} onClick={() => setTheme('grape')}>💜 Cyber Grape</button>
                 <button className={theme === 'matrix' ? 'btn' : 'btn ghost'} onClick={() => setTheme('matrix')}>💚 Matrix Green</button>
@@ -1233,7 +1233,7 @@ function App() {
             {/* Language */}
             <div className="box lang-selector-box">
               <div className="boxhdr">🌍 Language</div>
-              <div className="body" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '8px' }} className="lang-chips-container">
+              <div className="body lang-chips-container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '8px' }}>
                 {['English', 'हिन्दी', 'मराठी', 'தமிழ்', 'తెలుగు', 'বাংলা', 'ಕನ್ನಡ', 'Español', '日本語'].map(l => (
                   <button
                     key={l}
@@ -1265,7 +1265,7 @@ function App() {
             {/* Notifications */}
             <div className="box notifications-toggle-box">
               <div className="boxhdr">🔔 Notifications</div>
-              <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }} className="notification-rows-list">
+              <div className="body notification-rows-list" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {[
                   { key: 'period', label: 'Period reminder (2 days before)' },
                   { key: 'fertile', label: 'Fertile window starting' },
@@ -1285,7 +1285,7 @@ function App() {
             {/* Data options */}
             <div className="box settings-data-box">
               <div className="boxhdr">🗂 Data</div>
-              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} className="data-btns-row">
+              <div className="body data-btns-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 <button className="btn sm" onClick={() => setActiveTab('import')}>📥 Import Data</button>
                 <button className="btn sm" onClick={() => setActiveTab('export')}>📤 Export CSV</button>
                 <button className="btn sm" onClick={() => setActiveTab('export')}>📄 Doctor Report PDF</button>
