@@ -20,15 +20,30 @@
 
 body {
   font-family: 'Nunito', sans-serif;
-  background-color: var(--bg);
-  color: var(--txt);
   min-height: 100vh;
   overflow-x: hidden;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='5' cy='5' r='1' fill='%23FF69B4' opacity='0.35'/%3E%3Cpath d='M20 18L22 20L20 22L18 20Z' fill='%23FF69B4' opacity='0.25'/%3E%3Ctext x='30' y='32' font-size='9' fill='%23FF69B4' opacity='0.2'%3E✦%3C/text%3E%3Ccircle cx='35' cy='8' r='1.2' fill='%23FFB6D9' opacity='0.25'/%3E%3Cpath d='M8 30 Q10 26 12 30 Q10 34 8 30Z' fill='%23FF69B4' opacity='0.18'/%3E%3C/svg%3E");
   transition: background-color 0.3s ease;
 }
 
-/* ── Petals ── */
+/* Dynamic background class helpers applied from App.jsx */
+body.theme-body-sakura {
+  background-color: #0d0010;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='5' cy='5' r='1' fill='%23FF69B4' opacity='0.35'/%3E%3Cpath d='M20 18L22 20L20 22L18 20Z' fill='%23FF69B4' opacity='0.25'/%3E%3Ctext x='30' y='32' font-size='9' fill='%23FF69B4' opacity='0.2'%3E✦%3C/text%3E%3Ccircle cx='35' cy='8' r='1.2' fill='%23FFB6D9' opacity='0.25'/%3E%3Cpath d='M8 30 Q10 26 12 30 Q10 34 8 30Z' fill='%23FF69B4' opacity='0.18'/%3E%3C/svg%3E");
+}
+
+body.theme-body-grape {
+  background-color: #1a0b2e;
+  background-image: url("/grape_damask.png");
+  background-repeat: repeat;
+  background-size: auto;
+}
+
+body.theme-body-matrix {
+  background-color: #000000;
+  background-image: none;
+}
+
+/* ── Floating petals fallback (kept for compatibility/layering) ── */
 .petal {
   position: fixed;
   top: -20px;
@@ -40,20 +55,10 @@ body {
 }
 
 @keyframes fall {
-  0% {
-    transform: translateY(-10px) rotate(0deg);
-    opacity: 0;
-  }
-  5% {
-    opacity: 0.8;
-  }
-  90% {
-    opacity: 0.5;
-  }
-  100% {
-    transform: translateY(110vh) translateX(40px) rotate(720deg);
-    opacity: 0;
-  }
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  5% { opacity: 0.8; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(110vh) translateX(40px) rotate(720deg); opacity: 0; }
 }
 
 .p1 { left: 5%; animation-duration: 7s; animation-delay: 0s; }
@@ -77,9 +82,7 @@ body {
 }
 
 @keyframes spin {
-  100% {
-    transform: rotate(360deg);
-  }
+  100% { transform: rotate(360deg); }
 }
 
 .cs-tl { top: 6px; left: 6px; }
@@ -186,9 +189,10 @@ body {
   padding: 12px;
 }
 
-/* ── Layout ── */
+/* ── Layout (DEAD SPACE RESOLVED: Increased to 1400px and 96%) ── */
 .wrap {
-  max-width: 1100px;
+  width: 96%;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 16px;
   position: relative;
@@ -197,11 +201,11 @@ body {
 
 .grid2 {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 240px 1fr;
   gap: 14px;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .grid2 {
     grid-template-columns: 1fr;
   }
@@ -624,4 +628,572 @@ body {
   box-shadow: 0 0 12px rgba(153, 102, 255, 0.4);
   border-radius: 2px;
   background: var(--card);
+}
+
+
+/* =============================================================
+   ─── CYBER GRAPE (RETRO 2000s SPACEHEY/MYSPACE THEME) ───
+   ============================================================= */
+.theme-grape {
+  font-family: 'Verdana', 'Arial', sans-serif !important;
+  color: #e6d8ff;
+}
+
+.theme-grape .glow {
+  color: #b394ff;
+  text-shadow: none;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.theme-grape .box {
+  background: rgba(30, 16, 48, 0.94);
+  border: 1px solid #7B00D4;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.theme-grape .box::before, .theme-grape .box::after {
+  display: none; /* remove corner stars in Myspace theme */
+}
+
+/* Elegant dark vine-themed header banners */
+.theme-grape .boxhdr {
+  background: #391c5c;
+  background-image: linear-gradient(90deg, #441d6e, #200a36);
+  border-bottom: 1px solid #7B00D4;
+  font-family: 'Verdana', sans-serif;
+  font-size: 0.88rem;
+  border-radius: 0;
+  color: #fff;
+  text-shadow: 1px 1px 1px #000;
+  padding: 6px 12px;
+}
+
+.theme-grape .boxhdr .right {
+  font-size: 0.72rem;
+  color: #c8b5ff;
+}
+
+.theme-grape .btn {
+  background: #5c3b7f;
+  background-image: linear-gradient(180deg, #714b9b, #3e1b5f);
+  border: 1px solid #7B00D4;
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+  color: #fff;
+  font-family: 'Verdana', sans-serif;
+  font-size: 0.76rem;
+  padding: 5px 14px;
+}
+
+.theme-grape .btn:hover {
+  background: #6c4b8f;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+  transform: none;
+}
+
+.theme-grape .btn:active {
+  transform: translateY(1px);
+}
+
+.theme-grape .btn.ghost {
+  background: transparent;
+  border-color: #9966ff;
+  color: #b394ff;
+  box-shadow: none;
+}
+
+.theme-grape .btn.ghost:hover {
+  background: rgba(153, 102, 255, 0.15);
+}
+
+.theme-grape .btn.danger {
+  background: linear-gradient(180deg, #b32d44, #730f20);
+  border-color: #8c1c2e;
+  box-shadow: none;
+}
+
+.theme-grape .btn.danger:hover {
+  background: #cc3951;
+}
+
+.theme-grape .inp {
+  background: #140024;
+  border: 1px solid #7B00D4;
+  border-radius: 0;
+  color: #e6d8ff;
+  font-family: 'Verdana', sans-serif;
+}
+
+.theme-grape .inp:focus {
+  box-shadow: 0 0 6px rgba(153, 102, 255, 0.6);
+}
+
+.theme-grape .chip {
+  border-radius: 0;
+  border: 1px solid #9966ff;
+  color: #b394ff;
+  font-family: 'Verdana', sans-serif;
+}
+
+.theme-grape .chip:hover {
+  background: rgba(153, 102, 255, 0.1);
+}
+
+.theme-grape .chip.on {
+  background: #7B00D4;
+  color: #fff;
+}
+
+.theme-grape .cal-day {
+  border: 1px solid rgba(153, 102, 255, 0.25);
+  border-radius: 0;
+  background: rgba(20, 0, 36, 0.85);
+}
+
+.theme-grape .cal-day.today {
+  border: 2px solid #9966ff;
+  box-shadow: 0 0 8px rgba(153, 102, 255, 0.6);
+}
+
+.theme-grape .cal-day:hover {
+  box-shadow: 0 0 6px rgba(153, 102, 255, 0.4);
+}
+
+.theme-grape .slink {
+  font-family: 'Verdana', sans-serif;
+  border-bottom: 1px dotted rgba(153, 102, 255, 0.4);
+  color: #b394ff;
+  padding: 8px 4px;
+}
+
+.theme-grape .slink:hover, .theme-grape .slink.on {
+  color: #fff;
+  text-shadow: none;
+  background: rgba(123, 0, 212, 0.25);
+}
+
+.theme-grape .stat {
+  border: 1px solid #7B00D4;
+  background: rgba(153, 102, 255, 0.05);
+  border-radius: 0;
+}
+
+.theme-grape .stat .num {
+  color: #b394ff;
+  text-shadow: none;
+  font-family: Georgia, serif;
+}
+
+.theme-grape .article {
+  border: 1px solid #7B00D4;
+  border-radius: 0;
+}
+
+.theme-grape .article-hdr {
+  background: rgba(153, 102, 255, 0.12);
+}
+
+.theme-grape .moodbtn {
+  border-radius: 0;
+}
+
+.theme-grape .moodbtn:hover, .theme-grape .moodbtn.on {
+  border-color: #9966ff;
+  background: rgba(153, 102, 255, 0.15);
+}
+
+/* Spacehey Top navigation layout */
+.spacehey-nav-container {
+  background: #000;
+  border-bottom: 2px solid #5c3b7f;
+  padding: 8px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.6);
+}
+
+.spacehey-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #2d1645;
+}
+
+.spacehey-logo {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: #b394ff;
+  letter-spacing: -0.5px;
+}
+
+.spacehey-search-input {
+  background: #140024;
+  border: 1px solid #7B00D4;
+  color: #fff;
+  padding: 3px 8px;
+  font-size: 0.76rem;
+  outline: none;
+}
+
+.spacehey-search-btn {
+  background: #4a2770;
+  border: 1px solid #7B00D4;
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.spacehey-search-btn:hover {
+  background: #5c3b7f;
+}
+
+.spacehey-links-right {
+  font-size: 0.76rem;
+  color: #d1c0ff;
+}
+
+.spacehey-subnav {
+  max-width: 1400px;
+  margin: 5px auto 0;
+  font-size: 0.78rem;
+  color: #5c3b7f;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.spacehey-navlink {
+  background: none;
+  border: none;
+  color: #b394ff;
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  font-family: 'Verdana', sans-serif;
+}
+
+.spacehey-navlink:hover, .spacehey-navlink.active {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.spacehey-divider {
+  color: #4a2770;
+}
+
+
+/* =============================================================
+   ─── MATRIX GREEN (RETRO TERMINAL BROWSER THEME) ───
+   ============================================================= */
+.theme-matrix {
+  font-family: 'Courier New', Courier, monospace !important;
+  color: #39FF14;
+}
+
+.theme-matrix .glow {
+  color: #39FF14;
+  text-shadow: 0 0 6px #39FF14, 0 0 15px rgba(57, 255, 20, 0.4);
+  font-family: 'Press Start 2P', monospace;
+}
+
+.theme-matrix .box {
+  background: #000;
+  border: 2px solid #39FF14;
+  border-radius: 0;
+  box-shadow: 0 0 8px rgba(57, 255, 20, 0.25);
+  margin-bottom: 14px;
+}
+
+.theme-matrix .box::before, .theme-matrix .box::after {
+  display: none;
+}
+
+.theme-matrix .boxhdr {
+  background: #000;
+  border-bottom: 2px solid #39FF14;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  color: #39FF14;
+  text-shadow: 0 0 3px #39FF14;
+  border-radius: 0;
+  padding: 9px 14px;
+}
+
+.theme-matrix .boxhdr .right {
+  font-size: 0.65rem;
+  color: #80FF60;
+  text-shadow: none;
+}
+
+.theme-matrix .btn {
+  background: #000;
+  border: 2px solid #39FF14;
+  border-radius: 0;
+  box-shadow: none;
+  color: #39FF14;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  padding: 6px 12px;
+  text-transform: uppercase;
+}
+
+.theme-matrix .btn:hover {
+  background: #39FF14;
+  color: #000;
+  box-shadow: 0 0 10px #39FF14;
+  transform: none;
+}
+
+.theme-matrix .btn:active {
+  background: #111;
+  color: #39FF14;
+}
+
+.theme-matrix .btn.ghost {
+  border-style: dotted;
+  background: transparent;
+  color: #80FF60;
+}
+
+.theme-matrix .btn.ghost:hover {
+  background: rgba(57, 255, 20, 0.12);
+  color: #39FF14;
+}
+
+.theme-matrix .btn.danger {
+  border-color: #ff3333;
+  color: #ff3333;
+  background: #000;
+}
+
+.theme-matrix .btn.danger:hover {
+  background: #ff3333;
+  color: #000;
+  box-shadow: 0 0 10px #ff3333;
+}
+
+.theme-matrix .inp {
+  background: #000;
+  border: 2px solid #39FF14;
+  border-radius: 0;
+  color: #39FF14;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.theme-matrix .inp:focus {
+  box-shadow: 0 0 8px #39FF14;
+}
+
+.theme-matrix .chip {
+  border-radius: 0;
+  border: 2px solid #39FF14;
+  color: #80FF60;
+  font-family: 'Courier New', monospace;
+  background: #000;
+}
+
+.theme-matrix .chip:hover {
+  background: rgba(57, 255, 20, 0.1);
+}
+
+.theme-matrix .chip.on {
+  background: #39FF14;
+  color: #000;
+  font-weight: bold;
+}
+
+.theme-matrix .cal-day {
+  border: 1px solid rgba(57, 255, 20, 0.35);
+  border-radius: 0;
+  background: #000;
+}
+
+.theme-matrix .cal-day.today {
+  border: 2px solid #39FF14;
+  box-shadow: 0 0 8px #39FF14;
+}
+
+.theme-matrix .cal-day:hover {
+  box-shadow: 0 0 6px #39FF14;
+}
+
+.theme-matrix .slink {
+  font-family: 'Courier New', monospace;
+  border-bottom: 1px dashed #39FF14;
+  color: #80FF60;
+}
+
+.theme-matrix .slink:hover, .theme-matrix .slink.on {
+  background: rgba(57, 255, 20, 0.15);
+  color: #39FF14;
+  text-shadow: 0 0 5px #39FF14;
+}
+
+.theme-matrix .stat {
+  border: 2px solid #39FF14;
+  background: rgba(57, 255, 20, 0.05);
+  border-radius: 0;
+}
+
+.theme-matrix .stat .num {
+  color: #39FF14;
+  text-shadow: 0 0 5px #39FF14;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.3rem;
+}
+
+.theme-matrix .article {
+  border: 2px solid #39FF14;
+  border-radius: 0;
+}
+
+.theme-matrix .article-hdr {
+  background: rgba(57, 255, 20, 0.08);
+}
+
+.theme-matrix .moodbtn {
+  border-radius: 0;
+}
+
+.theme-matrix .moodbtn:hover, .theme-matrix .moodbtn.on {
+  border-color: #39FF14;
+  background: rgba(57, 255, 20, 0.12);
+}
+
+.theme-matrix .div {
+  color: #39FF14;
+  text-shadow: 0 0 4px #39FF14;
+}
+
+/* Retro green-terminal browser frame wrapping the layout */
+.matrix-browser-window {
+  border: 3px solid #39FF14;
+  background: #000;
+  box-shadow: 0 0 24px rgba(57, 255, 20, 0.3);
+  margin-top: 10px;
+}
+
+.matrix-titlebar {
+  background: #39FF14;
+  color: #000;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid #39FF14;
+}
+
+.matrix-title {
+  font-weight: bold;
+}
+
+.matrix-window-controls span {
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 10px;
+  padding: 0 6px;
+  border: 1px solid #000;
+}
+
+.matrix-window-controls span:hover {
+  background: #000;
+  color: #39FF14;
+}
+
+.matrix-addressbar-row {
+  display: flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-bottom: 3px solid #39FF14;
+  gap: 8px;
+}
+
+.matrix-address-btn {
+  background: #000;
+  border: 2px solid #39FF14;
+  color: #39FF14;
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.matrix-address-btn:hover {
+  background: #39FF14;
+  color: #000;
+}
+
+.matrix-url-bar {
+  flex: 1;
+  background: #000;
+  border: 2px solid #39FF14;
+  padding: 4px 12px;
+  font-family: monospace;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+}
+
+.matrix-url-protocol {
+  color: #80FF60;
+  opacity: 0.7;
+}
+
+.matrix-url-host {
+  color: #39FF14;
+  font-weight: bold;
+}
+
+.matrix-url-path {
+  color: #FFFFFF;
+}
+
+.matrix-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 3px solid #39FF14;
+  background: #0d0d0d;
+}
+
+.matrix-tab-btn {
+  background: #0d0d0d;
+  border: none;
+  border-right: 3px solid #39FF14;
+  color: #80FF60;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.52rem;
+  padding: 11px 16px;
+  cursor: pointer;
+  outline: none;
+}
+
+.matrix-tab-btn:hover {
+  background: #1a1a1a;
+  color: #39FF14;
+}
+
+.matrix-tab-btn.active {
+  background: #000;
+  color: #39FF14;
+  text-shadow: 0 0 5px #39FF14;
+  border-bottom: 3px solid #000;
+  margin-bottom: -3px; /* covers the bottom boundary */
+}
+
+.matrix-window-body {
+  padding: 20px;
+  background: #000;
 }

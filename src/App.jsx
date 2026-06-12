@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const themes = {
   sakura: {
@@ -12,14 +12,14 @@ const themes = {
     hdr: '#FF69B4'
   },
   grape: {
-    acc: '#BF5FFF',
-    acc2: '#7B00D4',
-    bg: '#1a0030',
-    inp: '#0d0020',
-    txt: '#E8D6FF',
-    muted: '#C89FFF',
-    tile: '%23BF5FFF',
-    hdr: 'linear-gradient(90deg, #BF5FFF, #7B00D4)'
+    acc: '#9966ff',
+    acc2: '#5c00e6',
+    bg: '#1a0b2e',
+    inp: '#140024',
+    txt: '#e6d8ff',
+    muted: '#b394ff',
+    tile: '%239966ff',
+    hdr: '#391c5c'
   },
   matrix: {
     acc: '#39FF14',
@@ -29,7 +29,7 @@ const themes = {
     txt: '#C8FFB8',
     muted: '#80FF60',
     tile: '%2339FF14',
-    hdr: '#0a1a00'
+    hdr: '#000000'
   }
 };
 
@@ -56,6 +56,197 @@ const defaultSymptoms = [
   'Breast Tenderness', 'Mood Swings', 'Acne', 'Insomnia',
   'Nausea', 'Hot Flashes', 'Spotting'
 ];
+
+// High-Performance Dynamic Canvas Backgrounds
+function ThemeShader({ theme }) {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let animationFrameId;
+
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let width = canvas.width;
+    let height = canvas.height;
+
+    // Sakura wind petals
+    let sakuraPetals = [];
+    const maxSakura = 40;
+    for (let i = 0; i < maxSakura; i++) {
+      sakuraPetals.push({
+        x: Math.random() * width,
+        y: Math.random() * height - height,
+        r: Math.random() * 6 + 4,
+        speed: Math.random() * 1.2 + 0.8,
+        swaySpeed: Math.random() * 0.02 + 0.01,
+        swayAngle: Math.random() * Math.PI * 2,
+        rotSpeed: Math.random() * 0.02 - 0.01,
+        rotAngle: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.4 + 0.4
+      });
+    }
+
+    // Grape sparkles & dust
+    let grapeSparkles = [];
+    const maxGrape = 50;
+    for (let i = 0; i < maxGrape; i++) {
+      grapeSparkles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2 + 1,
+        speed: Math.random() * 0.4 + 0.2,
+        opacity: Math.random() * 0.6 + 0.2,
+        fadeSpeed: Math.random() * 0.004 + 0.001
+      });
+    }
+
+    // Matrix digital rain
+    const fontSize = 14;
+    let columns = Math.floor(width / fontSize) + 1;
+    let matrixDrops = Array(columns).fill(1);
+
+    const draw = () => {
+      width = canvas.width;
+      height = canvas.height;
+
+      if (theme === 'sakura') {
+        ctx.clearRect(0, 0, width, height);
+        sakuraPetals.forEach(p => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotAngle);
+          
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255, 105, 180, ${p.opacity})`;
+          ctx.ellipse(0, 0, p.r, p.r / 1.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(255, 182, 193, ${p.opacity + 0.2})`;
+          ctx.lineWidth = 1;
+          ctx.moveTo(-p.r / 2, 0);
+          ctx.lineTo(p.r / 2, 0);
+          ctx.stroke();
+          
+          ctx.restore();
+
+          p.y += p.speed;
+          p.x += Math.sin(p.swayAngle) * 0.4;
+          p.swayAngle += p.swaySpeed;
+          p.rotAngle += p.rotSpeed;
+
+          if (p.y > height) {
+            p.y = -20;
+            p.x = Math.random() * width;
+            p.speed = Math.random() * 1.2 + 0.8;
+          }
+        });
+      } else if (theme === 'grape') {
+        // Simple dark purple overlay clearing
+        ctx.fillStyle = 'rgba(26, 11, 46, 0.25)';
+        ctx.fillRect(0, 0, width, height);
+
+        grapeSparkles.forEach(s => {
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(180, 120, 255, ${s.opacity})`;
+          const cx = s.x;
+          const cy = s.y;
+          // 4-point retro sparkle shape
+          ctx.moveTo(cx, cy - s.size * 2);
+          ctx.lineTo(cx + s.size / 2, cy - s.size / 2);
+          ctx.lineTo(cx + s.size * 2, cy);
+          ctx.lineTo(cx + s.size / 2, cy + s.size / 2);
+          ctx.lineTo(cx, cy + s.size * 2);
+          ctx.lineTo(cx - s.size / 2, cy + s.size / 2);
+          ctx.lineTo(cx - s.size * 2, cy);
+          ctx.lineTo(cx - s.size / 2, cy - s.size / 2);
+          ctx.closePath();
+          ctx.fill();
+
+          s.y -= s.speed;
+          s.x += Math.sin(s.y / 25) * 0.15;
+          s.opacity -= s.fadeSpeed;
+
+          if (s.y < -10 || s.opacity <= 0) {
+            s.y = height + 10;
+            s.x = Math.random() * width;
+            s.opacity = Math.random() * 0.6 + 0.3;
+            s.speed = Math.random() * 0.4 + 0.2;
+          }
+        });
+      } else if (theme === 'matrix') {
+        // Digital rain background
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.fillStyle = '#39FF14';
+        ctx.font = `bold ${fontSize}px monospace`;
+
+        const currentColumns = Math.floor(width / fontSize) + 1;
+        if (currentColumns > matrixDrops.length) {
+          const diff = currentColumns - matrixDrops.length;
+          const newDrops = Array(diff).fill(1);
+          matrixDrops = [...matrixDrops, ...newDrops];
+        }
+
+        matrixDrops.forEach((y, i) => {
+          const text = Math.random() > 0.4
+            ? String.fromCharCode(0x30A0 + Math.random() * 96)
+            : Math.floor(Math.random() * 10).toString();
+          
+          const x = i * fontSize;
+          
+          // Flash top code white
+          if (Math.random() > 0.98) {
+            ctx.fillStyle = '#FFFFFF';
+          } else {
+            ctx.fillStyle = '#39FF14';
+          }
+          
+          ctx.fillText(text, x, y * fontSize);
+
+          if (y * fontSize > height && Math.random() > 0.975) {
+            matrixDrops[i] = 0;
+          }
+          matrixDrops[i]++;
+        });
+      }
+
+      animationFrameId = requestAnimationFrame(draw);
+    };
+
+    draw();
+
+    return () => {
+      window.removeEventListener('resize', resizeCanvas);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [theme]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        zIndex: 0,
+        pointerEvents: 'none',
+        display: 'block'
+      }}
+    />
+  );
+}
 
 function App() {
   const [theme, setTheme] = useState('sakura');
@@ -105,9 +296,10 @@ function App() {
     r.setProperty('--muted', t.muted);
     r.setProperty('--glow', t.acc + '80');
     r.setProperty('--hdr', t.hdr);
-    r.setProperty('--card', 'rgba(0, 0, 0, 0.92)');
-    document.body.style.backgroundColor = t.bg;
-    document.body.style.backgroundImage = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='5' cy='5' r='1' fill='${t.tile}' opacity='0.3'/%3E%3Cpath d='M20 18L22 20L20 22L18 20Z' fill='${t.tile}' opacity='0.2'/%3E%3C/svg%3E")`;
+    r.setProperty('--card', theme === 'sakura' ? 'rgba(13, 0, 16, 0.94)' : theme === 'grape' ? 'rgba(30, 16, 48, 0.94)' : 'rgba(0, 0, 0, 0.94)');
+    
+    // Body background details managed via CSS theme classes
+    document.body.className = `theme-body-${theme}`;
   }, [theme]);
 
   const toggleArticle = (index) => {
@@ -156,126 +348,94 @@ function App() {
   const mkColor = { period: '#ff4466', fertile: '#00ddaa', ovulation: '#ffd700', pms: '#9966ff', predicted: 'rgba(255,68,102,.55)' };
   const loggedDays = new Set([5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
 
-  return (
-    <>
-      {/* Floating petals */}
-      <span className="petal p1">🌸</span>
-      <span className="petal p2">✿</span>
-      <span className="petal p3">🌸</span>
-      <span className="petal p4">🌸</span>
-      <span className="petal p5">✿</span>
-      <span className="petal p6">🌸</span>
-      <span className="petal p7">🌺</span>
-      <span className="petal p8">✿</span>
+  // Tab mapping helper
+  const tabsList = [
+    { id: 'dash', label: 'Dashboard', short: 'Home', matrixLabel: 'DASHBOARD' },
+    { id: 'cal', label: 'Calendar', short: 'Calendar', matrixLabel: 'CALENDAR' },
+    { id: 'log', label: 'Daily Log', short: 'Daily Log', matrixLabel: 'DAILY_LOG' },
+    { id: 'insights', label: 'Insights', short: 'Insights', matrixLabel: 'INSIGHTS' },
+    { id: 'meds', label: 'Medications', short: 'Meds', matrixLabel: 'MEDICATIONS' },
+    { id: 'partner', label: 'Partner', short: 'Partner', matrixLabel: 'PARTNER' },
+    { id: 'import', label: 'Import', short: 'Import', matrixLabel: 'IMPORT' },
+    { id: 'export', label: 'Export', short: 'Export', matrixLabel: 'EXPORT' },
+    { id: 'learn', label: 'Learn', short: 'Learn', matrixLabel: 'LEARN' },
+    { id: 'wellness', label: 'Wellness', short: 'Wellness', matrixLabel: 'WELLNESS' },
+    { id: 'settings', label: 'Settings', short: 'Settings', matrixLabel: 'SETTINGS' }
+  ];
 
-      {/* Corner stars */}
-      <span className="cstar cs-tl">✦</span>
-      <span className="cstar cs-tr">✦</span>
-      <span className="cstar cs-bl">✦</span>
-      <span className="cstar cs-br">✦</span>
-
-      {/* TOP NAV */}
-      <nav className="topnav">
-        <span className="logo">🌸 HANASAKU</span>
-        {[
-          { id: 'dash', label: '🌸 Dashboard' },
-          { id: 'cal', label: '📅 Calendar' },
-          { id: 'log', label: '📝 Daily Log' },
-          { id: 'insights', label: '📊 Insights' },
-          { id: 'meds', label: '💊 Medications' },
-          { id: 'partner', label: '💑 Partner' },
-          { id: 'import', label: '📥 Import' },
-          { id: 'export', label: '📤 Export' },
-          { id: 'learn', label: '📚 Learn' },
-          { id: 'wellness', label: '🌿 Wellness' },
-          { id: 'settings', label: '⚙️ Settings' }
-        ].map(tab => (
-          <button
-            key={tab.id}
-            className={`tab ${activeTab === tab.id ? 'on' : ''}`}
-            onClick={() => {
-              setActiveTab(tab.id);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </nav>
-
-      {/* PAGE CONTAINER */}
-      <div className="wrap">
-
-        {/* ──────── DASHBOARD ──────── */}
-        {activeTab === 'dash' && (
+  // Core view content mapper to avoid redundant page checks
+  const renderActiveTabContent = () => {
+    switch (activeTab) {
+      case 'dash':
+        return (
           <div>
-            <div style={{ marginBottom: '10px' }}>
-              <h1 className="glow" style={{ fontSize: '1.4rem' }}>Welcome back, Hana! 🌸</h1>
-              <div style={{ color: 'var(--muted)', fontSize: '.82rem', marginTop: '2px' }}>Thursday, June 12, 2025</div>
+            <div style={{ marginBottom: '12px' }} className="dash-welcome-row">
+              <h1 className="glow welcome-text" style={{ fontSize: '1.45rem' }}>Welcome back, Priya! 🌸</h1>
+              <div className="current-date-text" style={{ color: 'var(--muted)', fontSize: '.82rem', marginTop: '2px' }}>Thursday, June 12, 2025</div>
             </div>
             <div className="div">✦ ─── ✦ ─── ✦</div>
 
             <div className="grid2">
               {/* LEFT SIDEBAR */}
-              <aside>
-                <div className="box">
-                  <div className="boxhdr">🌸 Hana</div>
+              <aside className="sidebar-aside">
+                <div className="box profile-box">
+                  <div className="boxhdr">🌸 Priya</div>
                   <div className="body" style={{ textAlign: 'center' }}>
-                    <div style={{ width: '78px', height: '78px', borderRadius: '4px', border: '3px solid var(--acc)', boxShadow: '0 0 14px var(--glow)', margin: '0 auto 8px', background: 'var(--inp)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem' }}>🌸</div>
-                    <div className="badge" style={{ justifyContent: 'center', color: '#00ff88', marginBottom: '8px' }}>
+                    <div className="profile-pic-container" style={{ width: '78px', height: '78px', borderRadius: '4px', border: '3px solid var(--acc)', boxShadow: '0 0 14px var(--glow)', margin: '0 auto 8px', background: 'var(--inp)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem' }}>🌸</div>
+                    <div className="badge online-badge" style={{ justifyContent: 'center', color: '#00ff88', marginBottom: '8px' }}>
                       <span className="online-dot"></span>&nbsp;ONLINE
                     </div>
                     <div><span className="phase ov">⭐ Ovulation Phase</span></div>
-                    <div style={{ fontSize: '.7rem', color: 'var(--muted)', marginTop: '6px' }}>Day 14 · 14 days until period</div>
+                    <div className="phase-desc-sub" style={{ fontSize: '.7rem', color: 'var(--muted)', marginTop: '6px' }}>Day 14 · 14 days until period</div>
                   </div>
                 </div>
-                <div className="div">♡ ♡ ♡</div>
-                <div className="box">
+                <div className="div sidebar-heart-divider">♡ ♡ ♡</div>
+                <div className="box links-box">
                   <div className="boxhdr">★ Quick Links</div>
                   <div className="body" style={{ padding: '8px 12px' }}>
-                    <button className="slink on" onClick={() => setActiveTab('dash')}>🌸 Dashboard</button>
-                    <button className="slink" onClick={() => setActiveTab('cal')}>📅 Calendar</button>
-                    <button className="slink" onClick={() => setActiveTab('log')}>📝 Daily Log</button>
-                    <button className="slink" onClick={() => setActiveTab('insights')}>📊 Insights</button>
-                    <button className="slink" onClick={() => setActiveTab('meds')}>💊 Medications</button>
-                    <button className="slink" onClick={() => setActiveTab('learn')}>📚 Learn</button>
-                    <button className="slink" onClick={() => setActiveTab('wellness')}>🌿 Wellness</button>
+                    <button className={`slink ${activeTab === 'dash' ? 'on' : ''}`} onClick={() => setActiveTab('dash')}>🌸 Dashboard</button>
+                    <button className={`slink ${activeTab === 'cal' ? 'on' : ''}`} onClick={() => setActiveTab('cal')}>📅 Calendar</button>
+                    <button className={`slink ${activeTab === 'log' ? 'on' : ''}`} onClick={() => setActiveTab('log')}>📝 Daily Log</button>
+                    <button className={`slink ${activeTab === 'insights' ? 'on' : ''}`} onClick={() => setActiveTab('insights')}>📊 Insights</button>
+                    <button className={`slink ${activeTab === 'meds' ? 'on' : ''}`} onClick={() => setActiveTab('meds')}>💊 Medications</button>
+                    <button className={`slink ${activeTab === 'learn' ? 'on' : ''}`} onClick={() => setActiveTab('learn')}>📚 Learn</button>
+                    <button className={`slink ${activeTab === 'wellness' ? 'on' : ''}`} onClick={() => setActiveTab('wellness')}>🌿 Wellness</button>
                   </div>
                 </div>
-                <div style={{ textAlign: 'center', padding: '8px', fontSize: '.85rem', opacity: '.38' }}>🦋 ★ 🌸 ★ 🦋</div>
-                <div style={{ border: '1px solid var(--acc)', padding: '9px', textAlign: 'center', fontSize: '.68rem', color: 'var(--muted)', background: 'var(--card)', borderRadius: '2px' }}>
-                  <div style={{ fontSize: '.95rem', marginBottom: '4px' }}>🌸 Hanasaku 花咲く</div>
+                <div className="sidebar-ornament" style={{ textAlign: 'center', padding: '8px', fontSize: '.85rem', opacity: '.38' }}>🦋 ★ 🌸 ★ 🦋</div>
+                <div className="box banner-box" style={{ border: '1px solid var(--acc)', padding: '9px', textAlign: 'center', fontSize: '.68rem', color: 'var(--muted)', background: 'var(--card)', borderRadius: '2px' }}>
+                  <div style={{ fontSize: '.95rem', marginBottom: '4px', fontFamily: 'inherit' }}>Hanasaku 花咲く</div>
                   Track your bloom 🌸<br />
                   <div style={{ marginTop: '5px', opacity: '.6' }}>✦ ✧ ✦ ✧ ✦</div>
                 </div>
               </aside>
 
               {/* MAIN CONTENT */}
-              <main>
+              <main className="main-content-area">
                 {/* Phase hero */}
-                <div className="box">
+                <div className="box phase-hero-box">
                   <div className="boxhdr">⭐ Current Phase</div>
                   <div className="body">
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '10px' }}>
-                      <div style={{ border: '2px solid #00ddaa', borderRadius: '4px', padding: '14px', textAlign: 'center', background: 'rgba(0,221,170,.07)', boxShadow: '0 0 12px rgba(0,221,170,.25)' }}>
+                    <div className="phase-card-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '10px' }}>
+                      <div className="phase-stat-card border-green" style={{ border: '2px solid #00ddaa', borderRadius: '4px', padding: '14px', textAlign: 'center', background: 'rgba(0,221,170,.07)', boxShadow: '0 0 12px rgba(0,221,170,.25)' }}>
                         <div style={{ fontSize: '2.2rem', marginBottom: '5px' }}>⭐</div>
-                        <div style={{ fontFamily: "'Fredoka One', cursive", color: '#00ddaa', fontSize: '.9rem' }}>Ovulation Phase</div>
+                        <div className="phase-stat-title" style={{ color: '#00ddaa', fontSize: '.9rem' }}>Ovulation Phase</div>
                         <div style={{ color: 'var(--muted)', fontSize: '.7rem', marginTop: '3px' }}>Day 14 of cycle</div>
                       </div>
-                      <div style={{ border: '2px solid var(--acc)', borderRadius: '4px', padding: '14px', textAlign: 'center', background: 'var(--inp)' }}>
+                      <div className="phase-stat-card border-pink" style={{ border: '2px solid var(--acc)', borderRadius: '4px', padding: '14px', textAlign: 'center', background: 'var(--inp)' }}>
                         <div style={{ fontSize: '1.8rem', marginBottom: '4px' }}>🌸</div>
-                        <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)', fontSize: '1.6rem', textShadow: '0 0 8px var(--glow)' }}>14</div>
+                        <div className="phase-days-num" style={{ color: 'var(--acc)', fontSize: '1.6rem', textShadow: '0 0 8px var(--glow)' }}>14</div>
                         <div style={{ color: 'var(--muted)', fontSize: '.7rem' }}>days until period</div>
                         <div style={{ fontSize: '.65rem', color: 'var(--muted)', marginTop: '2px' }}>Jun 26</div>
                       </div>
-                      <div style={{ border: '2px solid #00ddaa', borderRadius: '4px', padding: '14px', textAlign: 'center', background: 'rgba(0,221,170,.05)' }}>
+                      <div className="phase-stat-card border-orange" style={{ border: '2px solid #00ddaa', borderRadius: '4px', padding: '14px', textAlign: 'center', background: 'rgba(0,221,170,.05)' }}>
                         <div style={{ fontSize: '1.8rem', marginBottom: '4px' }}>✿</div>
-                        <div style={{ fontFamily: "'Fredoka One', cursive", color: '#00ddaa', fontSize: '.82rem' }}>Fertile Window</div>
+                        <div className="phase-stat-title" style={{ color: '#00ddaa', fontSize: '.82rem' }}>Fertile Window</div>
                         <div style={{ color: 'var(--muted)', fontSize: '.68rem', marginTop: '3px' }}>Jun 9 – Jun 15</div>
                         <div style={{ color: '#ffd700', fontSize: '.67rem' }}>★ Ovulation: Jun 13</div>
                       </div>
                     </div>
-                    <div style={{ marginTop: '10px', padding: '9px', background: 'rgba(0,221,170,.06)', border: '1px solid rgba(0,221,170,.3)', borderRadius: '4px', fontSize: '.82rem', color: 'var(--txt)', lineHeight: '1.6' }}>
+                    <div className="phase-alert-box" style={{ marginTop: '10px', padding: '9px', background: 'rgba(0,221,170,.06)', border: '1px solid rgba(0,221,170,.3)', borderRadius: '4px', fontSize: '.82rem', color: 'var(--txt)', lineHeight: '1.6' }}>
                       ⭐ Peak fertility window. You may feel your best right now — energy is high and you're at your most vibrant!
                     </div>
                   </div>
@@ -284,7 +444,7 @@ function App() {
                 <div className="div">★ ─── ★ ─── ★</div>
 
                 {/* Quick log today */}
-                <div className="box">
+                <div className="box quick-log-box">
                   <div className="boxhdr">📝 Today's Quick Log <span className="right">✅ Logged today</span></div>
                   <div className="body">
                     <div style={{ fontSize: '.8rem', color: 'var(--muted)', marginBottom: '8px' }}>Today's mood</div>
@@ -309,7 +469,7 @@ function App() {
                         );
                       })}
                     </div>
-                    <div style={{ fontSize: '.78rem', color: 'var(--muted)', marginBottom: '10px' }}>
+                    <div className="quick-summary-text" style={{ fontSize: '.78rem', color: 'var(--muted)', marginBottom: '10px' }}>
                       Mood: {selectedMood} · Symptoms: {selectedSymptoms.join(', ') || 'None'} · BBT: {bbt}°C · CM: {cervicalMucus}
                     </div>
                     <button className="btn sm" onClick={() => setActiveTab('log')}>📝 View Full Log</button>
@@ -317,12 +477,12 @@ function App() {
                 </div>
 
                 {/* Medications today */}
-                <div className="box">
+                <div className="box meds-box">
                   <div className="boxhdr">💊 Today's Medications</div>
                   <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px', border: '1px solid var(--acc)', borderRadius: '4px', background: 'var(--inp)' }}>
+                    <div className="med-row-item" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px', border: '1px solid var(--acc)', borderRadius: '4px', background: 'var(--inp)' }}>
                       <div>
-                        <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)' }}>💊 Vitamin D3</div>
+                        <div style={{ color: 'var(--acc)' }} className="med-title-text">💊 Vitamin D3</div>
                         <div style={{ fontSize: '.72rem', color: 'var(--muted)' }}>1000 IU · Daily · ⏰ 8:00 AM</div>
                       </div>
                       {medsToday.vitD3 === 'Taken' ? (
@@ -331,9 +491,9 @@ function App() {
                         <button className="btn sm ghost" onClick={() => handleMedsAction('vitD3', 'Taken')}>Take</button>
                       )}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px', border: '1px solid rgba(255,105,180,.4)', borderRadius: '4px', background: 'var(--inp)' }}>
+                    <div className="med-row-item" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px', border: '1px solid rgba(255,105,180,.4)', borderRadius: '4px', background: 'var(--inp)' }}>
                       <div>
-                        <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)' }}>💊 Magnesium Glycinate</div>
+                        <div style={{ color: 'var(--acc)' }} className="med-title-text">💊 Magnesium Glycinate</div>
                         <div style={{ fontSize: '.72rem', color: 'var(--muted)' }}>200mg · Luteal Phase · ⏰ 9:00 PM</div>
                       </div>
                       {medsToday.magGlycinate === 'Skipped' ? (
@@ -351,30 +511,29 @@ function App() {
                 </div>
 
                 {/* Quick actions */}
-                <div className="box">
+                <div className="box quick-actions-box">
                   <div className="boxhdr">🌸 Quick Actions</div>
                   <div className="body">
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '8px' }}>
-                      <button onClick={() => setActiveTab('cal')} className="inp" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontFamily: "'Nunito', sans-serif", fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>📅</span>Calendar</button>
-                      <button onClick={() => setActiveTab('insights')} className="inp" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontFamily: "'Nunito', sans-serif", fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>📊</span>Insights</button>
-                      <button onClick={() => setActiveTab('import')} className="inp" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontFamily: "'Nunito', sans-serif", fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>📥</span>Import</button>
-                      <button onClick={() => setActiveTab('export')} className="inp" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontFamily: "'Nunito', sans-serif", fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>📤</span>Export</button>
-                      <button onClick={() => setActiveTab('wellness')} className="inp" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontFamily: "'Nunito', sans-serif", fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>🌿</span>Wellness</button>
-                      <button onClick={() => setActiveTab('partner')} className="inp" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontFamily: "'Nunito', sans-serif", fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>💑</span>Partner</button>
+                    <div className="quick-actions-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '8px' }}>
+                      <button onClick={() => setActiveTab('cal')} className="inp action-grid-btn" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>📅</span>Calendar</button>
+                      <button onClick={() => setActiveTab('insights')} className="inp action-grid-btn" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>📊</span>Insights</button>
+                      <button onClick={() => setActiveTab('import')} className="inp action-grid-btn" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>📥</span>Import</button>
+                      <button onClick={() => setActiveTab('export')} className="inp action-grid-btn" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>📤</span>Export</button>
+                      <button onClick={() => setActiveTab('wellness')} className="inp action-grid-btn" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>🌿</span>Wellness</button>
+                      <button onClick={() => setActiveTab('partner')} className="inp action-grid-btn" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', padding: '11px 6px', border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)', cursor: 'pointer', color: 'var(--muted)', fontSize: '.76rem', transition: 'all .2s' }}><span style={{ fontSize: '1.5rem' }}>💑</span>Partner</button>
                     </div>
                   </div>
                 </div>
               </main>
             </div>
-            <div style={{ textAlign: 'center', padding: '14px', opacity: '.35', fontSize: '.88rem' }}>🦋 ★ 🌸 ★ 🦋 ★ 🌸 ★ 🦋</div>
+            <div className="wrap-footer-ornament" style={{ textAlign: 'center', padding: '14px', opacity: '.35', fontSize: '.88rem' }}>🦋 ★ 🌸 ★ 🦋 ★ 🌸 ★ 🦋</div>
           </div>
-        )}
-
-        {/* ──────── CALENDAR ──────── */}
-        {activeTab === 'cal' && (
+        );
+      case 'cal':
+        return (
           <div>
-            <h1 className="glow" style={{ fontSize: '1.3rem', marginBottom: '12px' }}>📅 Cycle Calendar</h1>
-            <div className="box">
+            <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', marginBottom: '12px' }}>📅 Cycle Calendar</h1>
+            <div className="box calendar-main-box">
               <div className="boxhdr">
                 📅 June 2025
                 <span className="right" style={{ display: 'flex', gap: '6px' }}>
@@ -429,7 +588,7 @@ function App() {
                 </div>
               </div>
             </div>
-            <div className="box">
+            <div className="box legend-box">
               <div className="boxhdr">📖 Legend</div>
               <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '.78rem' }}><span style={{ color: '#ff4466' }}>♥</span><span style={{ color: 'var(--muted)' }}>Period (logged)</span></div>
@@ -443,20 +602,19 @@ function App() {
             </div>
             <div className="div">♡ ♡ ♡</div>
           </div>
-        )}
-
-        {/* ──────── DAILY LOG ──────── */}
-        {activeTab === 'log' && (
+        );
+      case 'log':
+        return (
           <div>
-            <h1 className="glow" style={{ fontSize: '1.3rem', marginBottom: '12px' }}>📝 Daily Log</h1>
-            <div className="box">
+            <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', marginBottom: '12px' }}>📝 Daily Log</h1>
+            <div className="box date-select-box">
               <div className="boxhdr">📅 Select Date</div>
               <div className="body" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                 <input type="date" className="inp" value={logDate} onChange={(e) => setLogDate(e.target.value)} style={{ maxWidth: '190px' }} />
-                <span style={{ color: '#00cc44', fontSize: '.8rem', fontFamily: "'Nunito', sans-serif" }}>✅ Log exists — editing</span>
+                <span style={{ color: '#00cc44', fontSize: '.8rem' }}>✅ Log exists — editing</span>
               </div>
             </div>
-            <div className="box">
+            <div className="box flow-intensity-box">
               <div className="boxhdr">🩸 Flow Intensity</div>
               <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {['○ None', '· Spotting', '♥ Light', '♥♥ Medium', '♥♥♥ Heavy'].map(f => (
@@ -470,7 +628,7 @@ function App() {
                 ))}
               </div>
             </div>
-            <div className="box">
+            <div className="box mood-picker-box">
               <div className="boxhdr">😊 Mood — how are you feeling?</div>
               <div className="body">
                 <div className="moodg">
@@ -484,12 +642,12 @@ function App() {
                     </button>
                   ))}
                 </div>
-                <div style={{ fontSize: '.77rem', color: 'var(--muted)', marginTop: '8px', fontFamily: "'Nunito', sans-serif" }}>
+                <div style={{ fontSize: '.77rem', color: 'var(--muted)', marginTop: '8px' }} className="selected-mood-label">
                   Selected: {selectedMood} {moodNames[selectedMood] || ''}
                 </div>
               </div>
             </div>
-            <div className="box">
+            <div className="box symptoms-picker-box">
               <div className="boxhdr">🩺 Symptoms</div>
               <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
                 {defaultSymptoms.map(s => (
@@ -503,14 +661,14 @@ function App() {
                 ))}
               </div>
             </div>
-            <div className="box">
+            <div className="box fertility-data-box">
               <div className="boxhdr">🌿 Fertility Data <span className="right" style={{ fontSize: '.72rem', color: 'rgba(255,255,255,.7)' }}>Fertility tracking {fertilityTracking ? 'ON' : 'OFF'}</span></div>
-              <div className="body" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
-                <div>
+              <div className="body" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }} className="fertility-log-fields">
+                <div className="fertility-field">
                   <label style={{ display: 'block', marginBottom: '5px', fontSize: '.8rem', color: 'var(--muted)' }}>BBT (°C) <span style={{ fontSize: '.68rem' }}>(optional · 35–42°C)</span></label>
                   <input className="inp" type="number" step="0.01" placeholder="36.60" value={bbt} onChange={(e) => setBbt(e.target.value)} />
                 </div>
-                <div>
+                <div className="fertility-field">
                   <label style={{ display: 'block', marginBottom: '5px', fontSize: '.8rem', color: 'var(--muted)' }}>Cervical Mucus <span style={{ fontSize: '.68rem' }}>(optional)</span></label>
                   <select className="inp" value={cervicalMucus} onChange={(e) => setCervicalMucus(e.target.value)}>
                     <option>— None —</option>
@@ -522,27 +680,26 @@ function App() {
                 </div>
               </div>
             </div>
-            <div className="box">
+            <div className="box notes-box">
               <div className="boxhdr">📝 Notes</div>
               <div className="body">
                 <textarea className="inp" rows="3" placeholder="How are you feeling today? 🌸" value={notes} onChange={(e) => setNotes(e.target.value)} />
               </div>
             </div>
-            <div style={{ textAlign: 'center', margin: '14px 0' }}>
+            <div style={{ textAlign: 'center', margin: '14px 0' }} className="save-log-row">
               <button className="btn" style={{ fontSize: '1rem', padding: '11px 36px' }} onClick={handleSaveLog}>🌸 Save Log</button>
             </div>
             <div className="div">♡ ♡ ♡</div>
           </div>
-        )}
-
-        {/* ──────── INSIGHTS ──────── */}
-        {activeTab === 'insights' && (
+        );
+      case 'insights':
+        return (
           <div>
-            <h1 className="glow" style={{ fontSize: '1.3rem', marginBottom: '12px' }}>📊 Your Insights</h1>
-            <div className="box">
+            <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', marginBottom: '12px' }}>📊 Your Insights</h1>
+            <div className="box insights-glance-box">
               <div className="boxhdr">🌸 Your Cycle at a Glance</div>
               <div className="body">
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '10px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }} className="insights-stats-grid">
                   <div className="stat"><div className="num">28 <span style={{ fontSize: '.85rem' }}>days</span></div><div className="lbl">Avg cycle length</div></div>
                   <div className="stat"><div className="num">5 <span style={{ fontSize: '.85rem' }}>days</span></div><div className="lbl">Avg period duration</div></div>
                   <div className="stat"><div className="num">8</div><div className="lbl">Cycles tracked</div></div>
@@ -551,7 +708,7 @@ function App() {
               </div>
             </div>
             <div className="div">✦ ─── ✦ ─── ✦</div>
-            <div className="box">
+            <div className="box trend-chart-box">
               <div className="boxhdr">📈 Cycle Length Trend — Last 8 Cycles</div>
               <div className="body">
                 <div className="bar-wrap">
@@ -563,37 +720,37 @@ function App() {
                 </div>
                 <div style={{ display: 'flex', gap: '4px', marginTop: '4px' }}>
                   {['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May'].map(m => (
-                    <div key={m} style={{ flex: 1, textAlign: 'center', fontSize: '.62rem', color: 'var(--muted)', fontFamily: "'Nunito', sans-serif" }}>
+                    <div key={m} style={{ flex: 1, textAlign: 'center', fontSize: '.62rem', color: 'var(--muted)' }} className="bar-lbl">
                       {m}
                     </div>
                   ))}
                 </div>
-                <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginTop: '8px', fontFamily: "'Nunito', sans-serif" }}>Average: 27.6 days · Range: 26–29 days · Very regular! 🌸</div>
+                <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginTop: '8px' }} className="average-trend-text">Average: 27.6 days · Range: 26–29 days · Very regular! 🌸</div>
               </div>
             </div>
-            <div className="box">
+            <div className="box symptoms-chart-box">
               <div className="boxhdr">🩺 Most Common Symptoms</div>
-              <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }} className="sym-chart-rows">
                 {[
                   ['Cramps', 68], ['Fatigue', 54], ['Bloating', 47], ['Headache', 38], ['Mood Swings', 32], ['Back Pain', 22]
                 ].map(([name, pct]) => (
                   <div key={name} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ width: '95px', fontSize: '.75rem', color: 'var(--muted)', textAlign: 'right', flexShrink: 0, fontFamily: "'Nunito', sans-serif" }}>{name}</span>
+                    <span style={{ width: '95px', fontSize: '.75rem', color: 'var(--muted)', textAlign: 'right', flexShrink: 0 }} className="sym-chart-label">{name}</span>
                     <div style={{ flex: 1, height: '10px', background: 'var(--inp)', borderRadius: '999px', overflow: 'hidden' }}>
-                      <div style={{ width: `${pct}%`, height: '100%', background: 'linear-gradient(90deg, var(--acc), var(--acc2))', borderRadius: '999px' }}></div>
+                      <div style={{ width: `${pct}%`, height: '100%', background: 'linear-gradient(90deg, var(--acc), var(--acc2))', borderRadius: '999px' }} className="sym-chart-fill"></div>
                     </div>
-                    <span style={{ fontSize: '.72rem', color: 'var(--acc)', minWidth: '28px', fontFamily: "'Nunito', sans-serif" }}>{pct}%</span>
+                    <span style={{ fontSize: '.72rem', color: 'var(--acc)', minWidth: '28px' }} className="sym-chart-pct">{pct}%</span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="box">
+            <div className="box mood-chart-box">
               <div className="boxhdr">😊 Mood Patterns</div>
-              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} className="mood-chips-container">
                 {[
                   ['🥰', 18], ['😌', 14], ['😊', 12], ['😴', 9], ['😤', 7], ['😰', 5]
                 ].map(([m, c]) => (
-                  <div key={m} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 10px', border: '1px solid var(--acc)', borderRadius: '999px', background: 'var(--inp)', fontSize: '.82rem', fontFamily: "'Nunito', sans-serif" }}>
+                  <div key={m} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 10px', border: '1px solid var(--acc)', borderRadius: '999px', background: 'var(--inp)', fontSize: '.82rem' }} className="mood-stat-chip">
                     <span style={{ fontSize: '1.2rem' }}>{m}</span>
                     <span style={{ color: 'var(--acc)', fontWeight: 700 }}>{c}×</span>
                   </div>
@@ -602,23 +759,21 @@ function App() {
             </div>
             <div className="div">♡ ♡ ♡</div>
           </div>
-        )}
-
-        {/* ──────── MEDICATIONS ──────── */}
-        {activeTab === 'meds' && (
+        );
+      case 'meds':
+        return (
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
-              <h1 className="glow" style={{ fontSize: '1.3rem', margin: 0 }}>💊 Medications &amp; Supplements</h1>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }} className="meds-header-row">
+              <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', margin: 0 }}>💊 Medications &amp; Supplements</h1>
               <button className="btn sm" onClick={() => alert('Add medication form (demo mode)')}>+ Add Medication</button>
             </div>
 
-            {/* Today widget */}
-            <div className="box">
+            <div className="box meds-checklist-box">
               <div className="boxhdr">✅ Today's Check-Off — June 12</div>
               <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px', border: '1px solid var(--acc)', borderRadius: '4px', background: 'var(--inp)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px', border: '1px solid var(--acc)', borderRadius: '4px', background: 'var(--inp)' }} className="med-check-item">
                   <div>
-                    <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)' }}>💊 Vitamin D3</div>
+                    <div style={{ color: 'var(--acc)' }} className="med-title-text">💊 Vitamin D3</div>
                     <div style={{ fontSize: '.72rem', color: 'var(--muted)' }}>1000 IU · Daily · ⏰ 8:00 AM</div>
                   </div>
                   {medsToday.vitD3 === 'Taken' ? (
@@ -627,9 +782,9 @@ function App() {
                     <button className="btn sm ghost" onClick={() => handleMedsAction('vitD3', 'Taken')}>Take</button>
                   )}
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px', border: '1px solid rgba(255,105,180,.4)', borderRadius: '4px', background: 'var(--inp)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px', border: '1px solid rgba(255,105,180,.4)', borderRadius: '4px', background: 'var(--inp)' }} className="med-check-item">
                   <div>
-                    <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)' }}>💊 Magnesium Glycinate</div>
+                    <div style={{ color: 'var(--acc)' }} className="med-title-text">💊 Magnesium Glycinate</div>
                     <div style={{ fontSize: '.72rem', color: 'var(--muted)' }}>200mg · Luteal Phase · ⏰ 9:00 PM</div>
                   </div>
                   {medsToday.magGlycinate === 'Skipped' ? (
@@ -646,45 +801,44 @@ function App() {
               </div>
             </div>
 
-            {/* Full list */}
-            <div className="box">
+            <div className="box meds-list-box">
               <div className="boxhdr">💊 All Medications <span className="right">3 total</span></div>
-              <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <div style={{ border: '2px solid var(--acc)', borderRadius: '4px', padding: '11px', background: 'var(--inp)', boxShadow: '0 0 6px var(--glow)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
+              <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }} className="all-meds-container">
+                <div style={{ border: '2px solid var(--acc)', borderRadius: '4px', padding: '11px', background: 'var(--inp)', boxShadow: '0 0 6px var(--glow)' }} className="med-list-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }} className="med-card-row">
                     <div>
-                      <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)', fontSize: '1rem' }}>💊 Vitamin D3</div>
-                      <div style={{ fontSize: '.74rem', color: 'var(--muted)', marginTop: '3px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                      <div style={{ color: 'var(--acc)', fontSize: '1rem' }} className="med-card-title">💊 Vitamin D3</div>
+                      <div style={{ fontSize: '.74rem', color: 'var(--muted)', marginTop: '3px', display: 'flex', gap: '8px', flexWrap: 'wrap' }} className="med-card-details">
                         <span>📦 1000 IU</span><span>🔄 Daily</span><span>⏰ 8:00 AM</span><span style={{ color: '#00cc44' }}>● Active</span>
                       </div>
                     </div>
-                    <div style={{ display: 'flex', gap: '5px', flexShrink: 0 }}>
+                    <div style={{ display: 'flex', gap: '5px', flexShrink: 0 }} className="med-card-controls">
                       <button className="btn sm ghost" onClick={() => alert('Pause (demo)')}>⏸</button>
                       <button className="btn sm" onClick={() => alert('Edit (demo)')}>✏️</button>
                       <button className="btn sm danger" onClick={() => alert('Delete (demo)')}>🗑</button>
                     </div>
                   </div>
                 </div>
-                <div style={{ border: '2px solid var(--acc)', borderRadius: '4px', padding: '11px', background: 'var(--inp)', boxShadow: '0 0 6px var(--glow)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
+                <div style={{ border: '2px solid var(--acc)', borderRadius: '4px', padding: '11px', background: 'var(--inp)', boxShadow: '0 0 6px var(--glow)' }} className="med-list-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }} className="med-card-row">
                     <div>
-                      <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)', fontSize: '1rem' }}>💊 Magnesium Glycinate</div>
-                      <div style={{ fontSize: '.74rem', color: 'var(--muted)', marginTop: '3px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                      <div style={{ color: 'var(--acc)', fontSize: '1rem' }} className="med-card-title">💊 Magnesium Glycinate</div>
+                      <div style={{ fontSize: '.74rem', color: 'var(--muted)', marginTop: '3px', display: 'flex', gap: '8px', flexWrap: 'wrap' }} className="med-card-details">
                         <span>📦 200mg</span><span>🔄 Cycle Phase</span><span>🌸 Luteal</span><span>⏰ 9:00 PM</span><span style={{ color: '#00cc44' }}>● Active</span>
                       </div>
                     </div>
-                    <div style={{ display: 'flex', gap: '5px', flexShrink: 0 }}>
+                    <div style={{ display: 'flex', gap: '5px', flexShrink: 0 }} className="med-card-controls">
                       <button className="btn sm ghost" onClick={() => alert('Pause (demo)')}>⏸</button>
                       <button className="btn sm" onClick={() => alert('Edit (demo)')}>✏️</button>
                       <button className="btn sm danger" onClick={() => alert('Delete (demo)')}>🗑</button>
                     </div>
                   </div>
                 </div>
-                <div style={{ border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', padding: '11px', background: 'var(--inp)', opacity: '.55' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
+                <div style={{ border: '2px solid rgba(255,105,180,.3)', borderRadius: '4px', padding: '11px', background: 'var(--inp)', opacity: '.55' }} className="med-list-card paused">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }} className="med-card-row">
                     <div>
-                      <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--muted)', fontSize: '1rem' }}>💊 Iron Supplement</div>
-                      <div style={{ fontSize: '.74rem', color: 'var(--muted)', marginTop: '3px', display: 'flex', gap: '8px' }}>
+                      <div style={{ color: 'var(--muted)', fontSize: '1rem' }} className="med-card-title">💊 Iron Supplement</div>
+                      <div style={{ fontSize: '.74rem', color: 'var(--muted)', marginTop: '3px', display: 'flex', gap: '8px' }} className="med-card-details">
                         <span>📦 18mg</span><span>🔄 Menstrual Phase</span><span style={{ color: '#ffaa00' }}>⏸ Paused</span>
                       </div>
                     </div>
@@ -697,15 +851,14 @@ function App() {
             </div>
             <div className="div">♡ ♡ ♡</div>
           </div>
-        )}
-
-        {/* ──────── PARTNER ──────── */}
-        {activeTab === 'partner' && (
+        );
+      case 'partner':
+        return (
           <div>
-            <h1 className="glow" style={{ fontSize: '1.3rem', marginBottom: '12px' }}>💑 Partner Mode</h1>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
+            <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', marginBottom: '12px' }}>💑 Partner Mode</h1>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }} className="partner-columns-grid">
               <div>
-                <div className="box">
+                <div className="box send-request-box">
                   <div className="boxhdr">💌 Send Partner Request</div>
                   <div className="body">
                     <label style={{ display: 'block', marginBottom: '5px', fontSize: '.8rem', color: 'var(--muted)' }}>Partner's Hanasaku email</label>
@@ -716,22 +869,22 @@ function App() {
                       <option>Full Insights — symptoms, moods &amp; history</option>
                     </select>
                     <button className="btn" style={{ width: '100%' }} onClick={() => alert('Request sent! (demo mode) 🌸')}>🌸 Send Request</button>
-                    <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginTop: '8px', lineHeight: '1.5' }}>Partner must already have a Hanasaku Partner Account registered with this email.</div>
+                    <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginTop: '8px', lineHeight: '1.5' }} className="sub-helper-text">Partner must already have a Hanasaku Partner Account registered with this email.</div>
                   </div>
                 </div>
-                <div className="box">
+                <div className="box sent-requests-box">
                   <div className="boxhdr">📋 Sent Requests</div>
-                  <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px', border: '1px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)' }}>
+                  <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }} className="sent-requests-list">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px', border: '1px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)' }} className="request-list-item">
                       <div>
-                        <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)', fontSize: '.9rem' }}>Arjun Mehta</div>
+                        <div style={{ color: 'var(--acc)', fontSize: '.9rem' }} className="request-name">Arjun Mehta</div>
                         <div style={{ fontSize: '.7rem', color: '#00cc44' }}>✅ Accepted · Full Insights · Last viewed: today</div>
                       </div>
                       <button className="btn sm danger" onClick={() => alert('Access revoked (demo)')}>Revoke</button>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px', border: '1px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px', border: '1px solid rgba(255,105,180,.3)', borderRadius: '4px', background: 'var(--inp)' }} className="request-list-item">
                       <div>
-                        <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)', fontSize: '.9rem' }}>Mom</div>
+                        <div style={{ color: 'var(--acc)', fontSize: '.9rem' }} className="request-name">Mom</div>
                         <div style={{ fontSize: '.7rem', color: '#ffaa00' }}>⏳ Pending</div>
                       </div>
                     </div>
@@ -740,28 +893,28 @@ function App() {
               </div>
               <div>
                 <div className="partner-preview">
-                  <div className="boxhdr" style={{ background: 'linear-gradient(90deg,#9966ff,#7B00D4)', borderBottom: '2px solid #9966ff' }}>💑 Partner Dashboard Preview</div>
+                  <div className="boxhdr partner-preview-hdr" style={{ background: 'linear-gradient(90deg,#9966ff,#7B00D4)', borderBottom: '2px solid #9966ff' }}>💑 Partner Dashboard Preview</div>
                   <div className="body">
-                    <div style={{ fontSize: '.75rem', color: 'var(--muted)', textAlign: 'center', marginBottom: '10px' }}>What Arjun sees when he logs in:</div>
-                    <div style={{ border: '2px solid #9966ff', borderRadius: '4px', padding: '12px', background: 'rgba(153,102,255,.07)', marginBottom: '10px' }}>
+                    <div style={{ fontSize: '.75rem', color: 'var(--muted)', textAlign: 'center', marginBottom: '10px' }} className="sub-helper-text">What Arjun sees when he logs in:</div>
+                    <div style={{ border: '2px solid #9966ff', borderRadius: '4px', padding: '12px', background: 'rgba(153,102,255,.07)', marginBottom: '10px' }} className="partner-preview-card">
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <div style={{ width: '52px', height: '52px', borderRadius: '50%', border: '3px solid #9966ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.6rem', background: 'rgba(153,102,255,.12)', flexShrink: 0 }}>⭐</div>
+                        <div className="partner-pic" style={{ width: '52px', height: '52px', borderRadius: '50%', border: '3px solid #9966ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.6rem', background: 'rgba(153,102,255,.12)', flexShrink: 0 }}>⭐</div>
                         <div>
-                          <div style={{ fontFamily: "'Fredoka One', cursive", color: '#9966ff', fontSize: '1.05rem' }}>Ovulation Phase</div>
-                          <div style={{ fontSize: '.72rem', color: 'var(--muted)' }}>Day 14 · 14 days until next period</div>
+                          <div style={{ color: '#9966ff', fontSize: '1.05rem' }} className="partner-preview-phase-title">Ovulation Phase</div>
+                          <div style={{ fontSize: '.72rem', color: 'var(--muted)' }} className="partner-preview-days">Day 14 · 14 days until next period</div>
                           <div style={{ fontSize: '.7rem', color: 'var(--muted)', marginTop: '2px' }}>Next period: Jun 26</div>
                         </div>
                       </div>
                     </div>
-                    <div style={{ border: '1px solid rgba(153,102,255,.35)', borderRadius: '4px', padding: '10px', background: 'rgba(153,102,255,.05)', fontSize: '.8rem', color: 'var(--txt)', lineHeight: '1.65', marginBottom: '10px' }}>
+                    <div style={{ border: '1px solid rgba(153,102,255,.35)', borderRadius: '4px', padding: '10px', background: 'rgba(153,102,255,.05)', fontSize: '.8rem', color: 'var(--txt)', lineHeight: '1.65', marginBottom: '10px' }} className="partner-preview-alert">
                       Colleagues / Partners notice: 💜 Ovulation phase — she's likely feeling vibrant and social. Enjoy it together ⭐
                     </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '.78rem' }}>
-                      <div style={{ border: '1px solid rgba(153,102,255,.3)', borderRadius: '4px', padding: '8px', background: 'var(--inp)', textAlign: 'center' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '.78rem' }} className="partner-mini-stats">
+                      <div style={{ border: '1px solid rgba(153,102,255,.3)', borderRadius: '4px', padding: '8px', background: 'var(--inp)', textAlign: 'center' }} className="partner-stat-card">
                         <div style={{ color: 'var(--muted)', marginBottom: '4px' }}>Current Mood</div>
                         <div style={{ fontSize: '1.5rem' }}>🥰</div>
                       </div>
-                      <div style={{ border: '1px solid rgba(153,102,255,.3)', borderRadius: '4px', padding: '8px', background: 'var(--inp)' }}>
+                      <div style={{ border: '1px solid rgba(153,102,255,.3)', borderRadius: '4px', padding: '8px', background: 'var(--inp)' }} className="partner-stat-card">
                         <div style={{ color: 'var(--muted)', marginBottom: '4px', fontSize: '.7rem' }}>Recent Symptoms</div>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3px' }}>
                           <span style={{ background: '#9966ff33', border: '1px solid #9966ff66', borderRadius: '999px', padding: '1px 6px', fontSize: '.65rem', color: '#c8a0ff' }}>Cramps</span>
@@ -769,24 +922,23 @@ function App() {
                         </div>
                       </div>
                     </div>
-                    <div style={{ fontSize: '.68rem', color: 'var(--muted)', textAlign: 'center', marginTop: '8px', opacity: '.7' }}>Partner cannot edit or log any data 🔒</div>
+                    <div style={{ fontSize: '.68rem', color: 'var(--muted)', textAlign: 'center', marginTop: '8px', opacity: '.7' }} className="partner-preview-footer-note">Partner cannot edit or log any data 🔒</div>
                   </div>
                 </div>
               </div>
             </div>
             <div className="div">♡ ♡ ♡</div>
           </div>
-        )}
-
-        {/* ──────── IMPORT ──────── */}
-        {activeTab === 'import' && (
+        );
+      case 'import':
+        return (
           <div>
-            <h1 className="glow" style={{ fontSize: '1.3rem', marginBottom: '12px' }}>📥 Import Data</h1>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div className="box" style={{ borderColor: '#FF69B4' }}>
+            <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', marginBottom: '12px' }}>📥 Import Data</h1>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }} className="import-boxes-container">
+              <div className="box import-card" style={{ borderColor: '#FF69B4' }}>
                 <div className="boxhdr">🌸 Import from Clue (JSON)</div>
                 <div className="body">
-                  <div style={{ background: 'rgba(255,105,180,.06)', border: '1px solid rgba(255,105,180,.2)', borderRadius: '4px', padding: '10px', marginBottom: '10px', fontSize: '.78rem', color: 'var(--muted)', lineHeight: '1.7' }}>
+                  <div style={{ background: 'rgba(255,105,180,.06)', border: '1px solid rgba(255,105,180,.2)', borderRadius: '4px', padding: '10px', marginBottom: '10px', fontSize: '.78rem', color: 'var(--muted)', lineHeight: '1.7' }} className="import-info-banner">
                     <strong style={{ color: 'var(--acc)' }}>How to export from Clue:</strong><br />
                     Profile → Settings → Export data → Download as JSON → upload here
                   </div>
@@ -794,10 +946,10 @@ function App() {
                   <button className="btn sm" onClick={() => alert('File parsed! Preview: 12 cycles found. (demo mode)')}>👁 Preview Import</button>
                 </div>
               </div>
-              <div className="box">
+              <div className="box import-card">
                 <div className="boxhdr">🌺 Import from Flo (CSV)</div>
                 <div className="body">
-                  <div style={{ background: 'rgba(255,105,180,.06)', border: '1px solid rgba(255,105,180,.2)', borderRadius: '4px', padding: '10px', marginBottom: '10px', fontSize: '.78rem', color: 'var(--muted)', lineHeight: '1.7' }}>
+                  <div style={{ background: 'rgba(255,105,180,.06)', border: '1px solid rgba(255,105,180,.2)', borderRadius: '4px', padding: '10px', marginBottom: '10px', fontSize: '.78rem', color: 'var(--muted)', lineHeight: '1.7' }} className="import-info-banner">
                     <strong style={{ color: 'var(--acc)' }}>How to export from Flo:</strong><br />
                     Profile → Settings → Export data → Download as CSV → upload here
                   </div>
@@ -805,10 +957,10 @@ function App() {
                   <button className="btn sm" onClick={() => alert('CSV parsed! Preview: 9 cycles found. (demo mode)')}>👁 Preview Import</button>
                 </div>
               </div>
-              <div className="box">
+              <div className="box import-card">
                 <div className="boxhdr">🍎 Import from Apple Health (XML)</div>
                 <div className="body">
-                  <div style={{ background: 'rgba(255,105,180,.06)', border: '1px solid rgba(255,105,180,.2)', borderRadius: '4px', padding: '10px', marginBottom: '10px', fontSize: '.78rem', color: 'var(--muted)', lineHeight: '1.7' }}>
+                  <div style={{ background: 'rgba(255,105,180,.06)', border: '1px solid rgba(255,105,180,.2)', borderRadius: '4px', padding: '10px', marginBottom: '10px', fontSize: '.78rem', color: 'var(--muted)', lineHeight: '1.7' }} className="import-info-banner">
                     <strong style={{ color: 'var(--acc)' }}>How to export from Apple Health:</strong><br />
                     iPhone → Health app → Profile picture → Export All Health Data → extract ZIP → upload export.xml
                   </div>
@@ -816,13 +968,13 @@ function App() {
                   <button className="btn sm" onClick={() => alert('XML parsed! 18 menstrual flow records found. (demo mode)')}>👁 Preview Import</button>
                 </div>
               </div>
-              <div className="box">
+              <div className="box import-card">
                 <div className="boxhdr">📊 Generic CSV Template</div>
                 <div className="body">
-                  <p style={{ color: 'var(--muted)', fontSize: '.82rem', lineHeight: '1.6', marginBottom: '10px' }}>
+                  <p style={{ color: 'var(--muted)', fontSize: '.82rem', lineHeight: '1.6', marginBottom: '10px' }} className="sub-helper-text">
                     Download our template: <code style={{ color: 'var(--acc)', fontSize: '.75rem' }}>cycle_start_date, cycle_end_date, period_duration, flow_intensity, notes</code>
                   </p>
-                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }} className="template-download-row">
                     <button className="btn sm" onClick={() => alert('Template downloaded! (demo mode)')}>⬇️ Download Template</button>
                     <input type="file" className="inp" accept=".csv" style={{ maxWidth: '200px' }} />
                     <button className="btn sm" onClick={() => alert('CSV parsed! Preview: 6 cycles found. (demo mode)')}>👁 Preview</button>
@@ -830,9 +982,9 @@ function App() {
                 </div>
               </div>
             </div>
-            <div style={{ background: 'rgba(255,105,180,.07)', border: '2px solid var(--acc)', borderRadius: '2px', padding: '14px', marginTop: '4px' }}>
-              <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)', fontSize: '1rem', marginBottom: '6px' }}>✅ Last Import Result</div>
-              <div style={{ fontSize: '.82rem', fontFamily: "'Nunito', sans-serif", display: 'flex', flexDirection: 'column', gap: '5px' }}>
+            <div style={{ background: 'rgba(255,105,180,.07)', border: '2px solid var(--acc)', borderRadius: '2px', padding: '14px', marginTop: '4px' }} className="last-import-result-card">
+              <div style={{ color: 'var(--acc)', fontSize: '1rem', marginBottom: '6px' }} className="last-import-result-hdr">✅ Last Import Result</div>
+              <div style={{ fontSize: '.82rem', display: 'flex', flexDirection: 'column', gap: '5px' }} className="last-import-details">
                 <div style={{ color: '#00cc44' }}>✅ 12 cycles imported successfully</div>
                 <div style={{ color: '#ffaa00' }}>⚠️ 2 duplicates skipped (already existed)</div>
                 <div style={{ color: '#ff4466' }}>❌ 1 error (invalid date format)</div>
@@ -840,15 +992,14 @@ function App() {
             </div>
             <div className="div" style={{ marginTop: '12px' }}>♡ ♡ ♡</div>
           </div>
-        )}
-
-        {/* ──────── EXPORT ──────── */}
-        {activeTab === 'export' && (
+        );
+      case 'export':
+        return (
           <div>
-            <h1 className="glow" style={{ fontSize: '1.3rem', marginBottom: '12px' }}>📤 Export Data</h1>
-            <div className="box">
+            <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', marginBottom: '12px' }}>📤 Export Data</h1>
+            <div className="box export-range-box">
               <div className="boxhdr">📅 Date Range</div>
-              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} className="export-chips-container">
                 {['Last 3 months', 'Last 6 months', 'Last 1 year', 'All time', 'Custom range'].map(r => (
                   <button
                     key={r}
@@ -861,9 +1012,9 @@ function App() {
                 ))}
               </div>
             </div>
-            <div className="box">
+            <div className="box export-includes-box">
               <div className="boxhdr">☑️ Include in Export</div>
-              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} className="export-chips-container">
                 {['Cycles', 'Daily Logs', 'Medications', 'Profile Info'].map(item => {
                   const isOn = exportIncludes.includes(item);
                   return (
@@ -878,39 +1029,38 @@ function App() {
                 })}
               </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px', marginBottom: '12px' }}>
-              <div className="box" style={{ marginBottom: 0 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px', marginBottom: '12px' }} className="export-options-grid">
+              <div className="box export-card" style={{ marginBottom: 0 }}>
                 <div className="boxhdr">📦 CSV ZIP Export</div>
                 <div className="body">
-                  <p style={{ color: 'var(--muted)', fontSize: '.78rem', lineHeight: '1.6', marginBottom: '12px' }}>ZIP archive with cycles.csv, daily_logs.csv, medications.csv + README.txt explaining each column. Perfect for spreadsheets or other apps.</p>
-                  <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginBottom: '10px' }}>Estimated size: ~24 KB</div>
+                  <p style={{ color: 'var(--muted)', fontSize: '.78rem', lineHeight: '1.6', marginBottom: '12px' }} className="sub-helper-text">ZIP archive with cycles.csv, daily_logs.csv, medications.csv + README.txt explaining each column. Perfect for spreadsheets or other apps.</p>
+                  <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginBottom: '10px' }} className="sub-helper-text">Estimated size: ~24 KB</div>
                   <button className="btn" style={{ width: '100%' }} onClick={() => alert('ZIP download started! (demo mode) 📦')}>⬇️ Download ZIP</button>
                 </div>
               </div>
-              <div className="box" style={{ marginBottom: 0 }}>
+              <div className="box export-card" style={{ marginBottom: 0 }}>
                 <div className="boxhdr">📄 PDF Doctor Report</div>
                 <div className="body">
-                  <p style={{ color: 'var(--muted)', fontSize: '.78rem', lineHeight: '1.6', marginBottom: '12px' }}>Clean clinical PDF with cover page, cycle summary table, symptom frequency, mood patterns, and medication history. Designed to share with healthcare providers.</p>
-                  <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginBottom: '10px' }}>Estimated size: ~180 KB</div>
+                  <p style={{ color: 'var(--muted)', fontSize: '.78rem', lineHeight: '1.6', marginBottom: '12px' }} className="sub-helper-text">Clean clinical PDF with cover page, cycle summary table, symptom frequency, mood patterns, and medication history. Designed to share with healthcare providers.</p>
+                  <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginBottom: '10px' }} className="sub-helper-text">Estimated size: ~180 KB</div>
                   <button className="btn" style={{ width: '100%' }} onClick={() => alert('PDF generation started! (demo mode) 📄')}>⬇️ Download PDF</button>
                 </div>
               </div>
             </div>
             <div className="div">♡ ♡ ♡</div>
           </div>
-        )}
-
-        {/* ──────── LEARN ──────── */}
-        {activeTab === 'learn' && (
+        );
+      case 'learn':
+        return (
           <div>
-            <h1 className="glow" style={{ fontSize: '1.3rem', marginBottom: '5px' }}>📚 Learn with Hanasaku</h1>
-            <p style={{ color: 'var(--muted)', fontSize: '.85rem', marginBottom: '14px' }}>Understanding your body 🌸 — No login required · Free forever</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', marginBottom: '5px' }}>📚 Learn with Hanasaku</h1>
+            <p style={{ color: 'var(--muted)', fontSize: '.85rem', marginBottom: '14px' }} className="sub-helper-text">Understanding your body 🌸 — No login required · Free forever</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }} className="articles-accordion">
               
               <div className="article" style={{ borderColor: '#FF69B4' }}>
                 <div className="article-hdr" onClick={() => toggleArticle(0)}>
                   <span style={{ fontSize: '1.6rem', flexShrink: 0 }}>🌸</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#FF69B4', fontSize: '1.05rem', margin: 0 }}>What is a Menstrual Cycle?</h2>
+                  <h2 style={{ fontSize: '1.05rem', margin: 0 }} className="article-title">What is a Menstrual Cycle?</h2>
                   <span style={{ marginLeft: 'auto', color: '#FF69B4', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[0] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[0] ? 'open' : ''}`}>
@@ -921,15 +1071,15 @@ function App() {
               <div className="article" style={{ borderColor: '#BF5FFF' }}>
                 <div className="article-hdr" onClick={() => toggleArticle(1)}>
                   <span style={{ fontSize: '1.6rem', flexShrink: 0 }}>🌕</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#BF5FFF', fontSize: '1.05rem', margin: 0 }}>The 4 Phases of Your Cycle</h2>
+                  <h2 style={{ fontSize: '1.05rem', margin: 0 }} className="article-title">The 4 Phases of Your Cycle</h2>
                   <span style={{ marginLeft: 'auto', color: '#BF5FFF', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[1] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[1] ? 'open' : ''}`}>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px', marginBottom: '10px' }}>
-                    <div style={{ border: '1px solid rgba(255,68,102,.4)', borderRadius: '4px', padding: '9px', background: 'rgba(255,68,102,.06)' }}><div style={{ fontFamily: "'Fredoka One', cursive", color: '#ff4466', fontSize: '.88rem', marginBottom: '3px' }}>🌑 Menstrual — Days 1–5</div><div style={{ fontSize: '.74rem', color: 'var(--muted)' }}>Uterine lining sheds. Rest, warmth, iron-rich foods. Cramps are normal.</div></div>
-                    <div style={{ border: '1px solid rgba(255,170,0,.4)', borderRadius: '4px', padding: '9px', background: 'rgba(255,170,0,.06)' }}><div style={{ fontFamily: "'Fredoka One', cursive", color: '#ffaa00', fontSize: '.88rem', marginBottom: '3px' }}>🌱 Follicular — Days 6–13</div><div style={{ fontSize: '.74rem', color: 'var(--muted)' }}>Estrogen rises, follicles grow. Energy increases, mood lifts. Great for new projects!</div></div>
-                    <div style={{ border: '1px solid rgba(0,221,170,.4)', borderRadius: '4px', padding: '9px', background: 'rgba(0,221,170,.06)' }}><div style={{ fontFamily: "'Fredoka One', cursive", color: '#00ddaa', fontSize: '.88rem', marginBottom: '3px' }}>⭐ Ovulation — Day ~14</div><div style={{ fontSize: '.74rem', color: 'var(--muted)' }}>Egg released. Peak fertility, peak energy. You may feel your very best now!</div></div>
-                    <div style={{ border: '1px solid rgba(153,102,255,.4)', borderRadius: '4px', padding: '9px', background: 'rgba(153,102,255,.06)' }}><div style={{ fontFamily: "'Fredoka One', cursive", color: '#9966ff', fontSize: '.88rem', marginBottom: '3px' }}>🌕 Luteal — Days 15–28</div><div style={{ fontSize: '.74rem', color: 'var(--muted)' }}>Progesterone rises. Wind down. PMS may appear. Rest and self-care.</div></div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px', marginBottom: '10px' }} className="article-phase-grid">
+                    <div style={{ border: '1px solid rgba(255,68,102,.4)', borderRadius: '4px', padding: '9px', background: 'rgba(255,68,102,.06)' }}><div style={{ color: '#ff4466', fontSize: '.88rem', marginBottom: '3px' }} className="phase-title">🌑 Menstrual — Days 1–5</div><div style={{ fontSize: '.74rem', color: 'var(--muted)' }} className="phase-desc">Uterine lining sheds. Rest, warmth, iron-rich foods. Cramps are normal.</div></div>
+                    <div style={{ border: '1px solid rgba(255,170,0,.4)', borderRadius: '4px', padding: '9px', background: 'rgba(255,170,0,.06)' }}><div style={{ color: '#ffaa00', fontSize: '.88rem', marginBottom: '3px' }} className="phase-title">🌱 Follicular — Days 6–13</div><div style={{ fontSize: '.74rem', color: 'var(--muted)' }} className="phase-desc">Estrogen rises, follicles grow. Energy increases, mood lifts. Great for new projects!</div></div>
+                    <div style={{ border: '1px solid rgba(0,221,170,.4)', borderRadius: '4px', padding: '9px', background: 'rgba(0,221,170,.06)' }}><div style={{ color: '#00ddaa', fontSize: '.88rem', marginBottom: '3px' }} className="phase-title">⭐ Ovulation — Day ~14</div><div style={{ fontSize: '.74rem', color: 'var(--muted)' }} className="phase-desc">Egg released. Peak fertility, peak energy. You may feel your very best now!</div></div>
+                    <div style={{ border: '1px solid rgba(153,102,255,.4)', borderRadius: '4px', padding: '9px', background: 'rgba(153,102,255,.06)' }}><div style={{ color: '#9966ff', fontSize: '.88rem', marginBottom: '3px' }} className="phase-title">🌕 Luteal — Days 15–28</div><div style={{ fontSize: '.74rem', color: 'var(--muted)' }} className="phase-desc">Progesterone rises. Wind down. PMS may appear. Rest and self-care.</div></div>
                   </div>
                 </div>
               </div>
@@ -937,7 +1087,7 @@ function App() {
               <div className="article" style={{ borderColor: '#00ddaa' }}>
                 <div className="article-hdr" onClick={() => toggleArticle(2)}>
                   <span style={{ fontSize: '1.6rem', flexShrink: 0 }}>✿</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#00ddaa', fontSize: '1.05rem', margin: 0 }}>Fertility &amp; Ovulation</h2>
+                  <h2 style={{ fontSize: '1.05rem', margin: 0 }} className="article-title">Fertility &amp; Ovulation</h2>
                   <span style={{ marginLeft: 'auto', color: '#00ddaa', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[2] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[2] ? 'open' : ''}`}>
@@ -948,7 +1098,7 @@ function App() {
               <div className="article" style={{ borderColor: '#9966ff' }}>
                 <div className="article-hdr" onClick={() => toggleArticle(3)}>
                   <span style={{ fontSize: '1.6rem', flexShrink: 0 }}>💜</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#9966ff', fontSize: '1.05rem', margin: 0 }}>Understanding PMS</h2>
+                  <h2 style={{ fontSize: '1.05rem', margin: 0 }} className="article-title">Understanding PMS</h2>
                   <span style={{ marginLeft: 'auto', color: '#9966ff', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[3] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[3] ? 'open' : ''}`}>
@@ -959,7 +1109,7 @@ function App() {
               <div className="article" style={{ borderColor: '#ffaa00' }}>
                 <div className="article-hdr" onClick={() => toggleArticle(4)}>
                   <span style={{ fontSize: '1.6rem', flexShrink: 0 }}>🩺</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#ffaa00', fontSize: '1.05rem', margin: 0 }}>PCOS &amp; Endometriosis Awareness</h2>
+                  <h2 style={{ fontSize: '1.05rem', margin: 0 }} className="article-title">PCOS &amp; Endometriosis Awareness</h2>
                   <span style={{ marginLeft: 'auto', color: '#ffaa00', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[4] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[4] ? 'open' : ''}`}>
@@ -971,7 +1121,7 @@ function App() {
               <div className="article" style={{ borderColor: '#ff9944' }}>
                 <div className="article-hdr" onClick={() => toggleArticle(5)}>
                   <span style={{ fontSize: '1.6rem', flexShrink: 0 }}>🏥</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#ff9944', fontSize: '1.05rem', margin: 0 }}>When to See a Doctor</h2>
+                  <h2 style={{ fontSize: '1.05rem', margin: 0 }} className="article-title">When to See a Doctor</h2>
                   <span style={{ marginLeft: 'auto', color: '#ff9944', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[5] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[5] ? 'open' : ''}`}>
@@ -982,27 +1132,26 @@ function App() {
             </div>
             <div className="div" style={{ marginTop: '10px' }}>♡ ♡ ♡</div>
           </div>
-        )}
-
-        {/* ──────── WELLNESS ──────── */}
-        {activeTab === 'wellness' && (
+        );
+      case 'wellness':
+        return (
           <div>
-            <h1 className="glow" style={{ fontSize: '1.3rem', marginBottom: '5px' }}>🌿 Feel Better</h1>
-            <p style={{ color: 'var(--muted)', fontSize: '.85rem', marginBottom: '14px' }}>Cycle-synced self-care, science-backed tips — No login required</p>
+            <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', marginBottom: '5px' }}>🌿 Feel Better</h1>
+            <p style={{ color: 'var(--muted)', fontSize: '.85rem', marginBottom: '14px' }} className="sub-helper-text">Cycle-synced self-care, science-backed tips — No login required</p>
 
             {/* Phase banner */}
-            <div style={{ border: '2px solid #00ddaa', borderRadius: '2px', padding: '14px', background: 'rgba(0,221,170,.06)', boxShadow: '0 0 12px rgba(0,221,170,.25)', marginBottom: '12px', textAlign: 'center' }}>
+            <div style={{ border: '2px solid #00ddaa', borderRadius: '2px', padding: '14px', background: 'rgba(0,221,170,.06)', boxShadow: '0 0 12px rgba(0,221,170,.25)', marginBottom: '12px', textAlign: 'center' }} className="phase-banner-card">
               <div style={{ fontSize: '1.8rem', marginBottom: '6px' }}>⭐</div>
-              <div style={{ fontFamily: "'Fredoka One', cursive", color: '#00ddaa', fontSize: '1.1rem', marginBottom: '4px' }}>Tips for your current phase: Ovulation</div>
-              <p style={{ color: 'var(--txt)', fontSize: '.83rem', lineHeight: '1.6' }}>Peak performance! Great time for HIIT, intense workouts, group fitness. Antioxidant-rich fruits, zinc, and vitamin C support egg release. Enjoy your vibrant energy! ⭐</p>
+              <div style={{ color: '#00ddaa', fontSize: '1.1rem', marginBottom: '4px' }} className="phase-banner-title">Tips for your current phase: Ovulation</div>
+              <p style={{ color: 'var(--txt)', fontSize: '.83rem', lineHeight: '1.6' }} className="phase-banner-text">Peak performance! Great time for HIIT, intense workouts, group fitness. Antioxidant-rich fruits, zinc, and vitamin C support egg release. Enjoy your vibrant energy! ⭐</p>
             </div>
 
-            <div style={{ display: 'grid', gap: '10px' }}>
+            <div style={{ display: 'grid', gap: '10px' }} className="wellness-articles-list">
               
               <div className="article" style={{ borderColor: '#ff4466' }}>
                 <div className="article-hdr" style={{ background: 'rgba(255,68,102,.06)' }} onClick={() => toggleArticle(6)}>
                   <span style={{ fontSize: '1.5rem', flexShrink: 0 }}>🌡️</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#ff4466', fontSize: '1rem', margin: 0 }}>Period Pain Relief</h2>
+                  <h2 style={{ fontSize: '1rem', margin: 0 }} className="article-title">Period Pain Relief</h2>
                   <span style={{ marginLeft: 'auto', color: '#ff4466', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[6] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[6] ? 'open' : ''}`}>
@@ -1013,15 +1162,15 @@ function App() {
               <div className="article" style={{ borderColor: '#00ddaa' }}>
                 <div className="article-hdr" style={{ background: 'rgba(0,221,170,.05)' }} onClick={() => toggleArticle(7)}>
                   <span style={{ fontSize: '1.5rem', flexShrink: 0 }}>🏃</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#00ddaa', fontSize: '1rem', margin: 0 }}>Exercise by Phase</h2>
+                  <h2 style={{ fontSize: '1rem', margin: 0 }} className="article-title">Exercise by Phase</h2>
                   <span style={{ marginLeft: 'auto', color: '#00ddaa', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[7] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[7] ? 'open' : ''}`}>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px' }}>
-                    <div style={{ border: '1px solid rgba(255,68,102,.35)', borderRadius: '4px', padding: '8px', background: 'rgba(255,68,102,.05)' }}><div style={{ fontFamily: "'Fredoka One', cursive", color: '#ff4466', fontSize: '.82rem', marginBottom: '3px' }}>🌑 Menstrual</div><div style={{ fontSize: '.72rem', color: 'var(--muted)' }}>Yoga, walking, stretching. Honor your body.</div></div>
-                    <div style={{ border: '1px solid rgba(255,170,0,.35)', borderRadius: '4px', padding: '8px', background: 'rgba(255,170,0,.05)' }}><div style={{ fontFamily: "'Fredoka One', cursive", color: '#ffaa00', fontSize: '.82rem', marginBottom: '3px' }}>🌱 Follicular</div><div style={{ fontSize: '.72rem', color: 'var(--muted)' }}>Cardio, strength training, new classes.</div></div>
-                    <div style={{ border: '1px solid rgba(0,221,170,.35)', borderRadius: '4px', padding: '8px', background: 'rgba(0,221,170,.05)' }}><div style={{ fontFamily: "'Fredoka One', cursive", color: '#00ddaa', fontSize: '.82rem', marginBottom: '3px' }}>⭐ Ovulation</div><div style={{ fontSize: '.72rem', color: 'var(--muted)' }}>HIIT, intense workouts, group fitness.</div></div>
-                    <div style={{ border: '1px solid rgba(153,102,255,.35)', borderRadius: '4px', padding: '8px', background: 'rgba(153,102,255,.05)' }}><div style={{ fontFamily: "'Fredoka One', cursive", color: '#9966ff', fontSize: '.82rem', marginBottom: '3px' }}>🌕 Luteal</div><div style={{ fontSize: '.72rem', color: 'var(--muted)' }}>Pilates, swimming, lighter weights.</div></div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px' }} className="article-phase-grid">
+                    <div style={{ border: '1px solid rgba(255,68,102,.35)', borderRadius: '4px', padding: '8px', background: 'rgba(255,68,102,.05)' }}><div style={{ color: '#ff4466', fontSize: '.82rem', marginBottom: '3px' }} className="phase-title">🌑 Menstrual</div><div style={{ fontSize: '.72rem', color: 'var(--muted)' }} className="phase-desc">Yoga, walking, stretching. Honor your body.</div></div>
+                    <div style={{ border: '1px solid rgba(255,170,0,.35)', borderRadius: '4px', padding: '8px', background: 'rgba(255,170,0,.05)' }}><div style={{ color: '#ffaa00', fontSize: '.82rem', marginBottom: '3px' }} className="phase-title">🌱 Follicular</div><div style={{ fontSize: '.72rem', color: 'var(--muted)' }} className="phase-desc">Cardio, strength training, new classes.</div></div>
+                    <div style={{ border: '1px solid rgba(0,221,170,.35)', borderRadius: '4px', padding: '8px', background: 'rgba(0,221,170,.05)' }}><div style={{ color: '#00ddaa', fontSize: '.82rem', marginBottom: '3px' }} className="phase-title">⭐ Ovulation</div><div style={{ fontSize: '.72rem', color: 'var(--muted)' }} className="phase-desc">HIIT, intense workouts, group fitness.</div></div>
+                    <div style={{ border: '1px solid rgba(153,102,255,.35)', borderRadius: '4px', padding: '8px', background: 'rgba(153,102,255,.05)' }}><div style={{ color: '#9966ff', fontSize: '.82rem', marginBottom: '3px' }} className="phase-title">🌕 Luteal</div><div style={{ fontSize: '.72rem', color: 'var(--muted)' }} className="phase-desc">Pilates, swimming, lighter weights.</div></div>
                   </div>
                 </div>
               </div>
@@ -1029,7 +1178,7 @@ function App() {
               <div className="article" style={{ borderColor: '#ffaa00' }}>
                 <div className="article-hdr" style={{ background: 'rgba(255,170,0,.05)' }} onClick={() => toggleArticle(8)}>
                   <span style={{ fontSize: '1.5rem', flexShrink: 0 }}>🥗</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#ffaa00', fontSize: '1rem', margin: 0 }}>Nutrition by Phase</h2>
+                  <h2 style={{ fontSize: '1rem', margin: 0 }} className="article-title">Nutrition by Phase</h2>
                   <span style={{ marginLeft: 'auto', color: '#ffaa00', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[8] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[8] ? 'open' : ''}`}>
@@ -1043,7 +1192,7 @@ function App() {
               <div className="article" style={{ borderColor: '#9966ff' }}>
                 <div className="article-hdr" style={{ background: 'rgba(153,102,255,.05)' }} onClick={() => toggleArticle(9)}>
                   <span style={{ fontSize: '1.5rem', flexShrink: 0 }}>💜</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#9966ff', fontSize: '1rem', margin: 0 }}>Mood &amp; Mental Health</h2>
+                  <h2 style={{ fontSize: '1rem', margin: 0 }} className="article-title">Mood &amp; Mental Health</h2>
                   <span style={{ marginLeft: 'auto', color: '#9966ff', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[9] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[9] ? 'open' : ''}`}>
@@ -1054,7 +1203,7 @@ function App() {
               <div className="article" style={{ borderColor: '#BF5FFF' }}>
                 <div className="article-hdr" style={{ background: 'rgba(191,95,255,.05)' }} onClick={() => toggleArticle(10)}>
                   <span style={{ fontSize: '1.5rem', flexShrink: 0 }}>🌙</span>
-                  <h2 style={{ fontFamily: "'Fredoka One', cursive", color: '#BF5FFF', fontSize: '1rem', margin: 0 }}>Sleep Tips During PMS</h2>
+                  <h2 style={{ fontSize: '1rem', margin: 0 }} className="article-title">Sleep Tips During PMS</h2>
                   <span style={{ marginLeft: 'auto', color: '#BF5FFF', fontSize: '1.1rem', transition: 'transform .3s', transform: openArticles[10] ? 'rotate(90deg)' : 'rotate(0deg)' }} className="arrow">▸</span>
                 </div>
                 <div className={`article-body ${openArticles[10] ? 'open' : ''}`}>
@@ -1065,17 +1214,16 @@ function App() {
             </div>
             <div className="div" style={{ marginTop: '10px' }}>♡ ♡ ♡</div>
           </div>
-        )}
-
-        {/* ──────── SETTINGS ──────── */}
-        {activeTab === 'settings' && (
+        );
+      case 'settings':
+        return (
           <div>
-            <h1 className="glow" style={{ fontSize: '1.3rem', marginBottom: '12px' }}>⚙️ Settings</h1>
+            <h1 className="glow page-header-glow" style={{ fontSize: '1.35rem', marginBottom: '12px' }}>⚙️ Settings</h1>
             
             {/* Color Theme */}
-            <div className="box">
+            <div className="box theme-selector-box">
               <div className="boxhdr">🎨 Color Theme</div>
-              <div className="body" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <div className="body" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }} className="theme-btn-row">
                 <button className={theme === 'sakura' ? 'btn' : 'btn ghost'} onClick={() => setTheme('sakura')}>🌸 Sakura Pink</button>
                 <button className={theme === 'grape' ? 'btn' : 'btn ghost'} onClick={() => setTheme('grape')}>💜 Cyber Grape</button>
                 <button className={theme === 'matrix' ? 'btn' : 'btn ghost'} onClick={() => setTheme('matrix')}>💚 Matrix Green</button>
@@ -1083,9 +1231,9 @@ function App() {
             </div>
 
             {/* Language */}
-            <div className="box">
+            <div className="box lang-selector-box">
               <div className="boxhdr">🌍 Language</div>
-              <div className="body" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '8px' }}>
+              <div className="body" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '8px' }} className="lang-chips-container">
                 {['English', 'हिन्दी', 'मराठी', 'தமிழ்', 'తెలుగు', 'বাংলা', 'ಕನ್ನಡ', 'Español', '日本語'].map(l => (
                   <button
                     key={l}
@@ -1099,33 +1247,33 @@ function App() {
             </div>
 
             {/* Tracking Preferences */}
-            <div className="box">
+            <div className="box pref-toggle-box">
               <div className="boxhdr">🌿 Tracking Preferences</div>
               <div className="body">
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }} className="pref-toggle-row">
                   <div className={`tog ${fertilityTracking ? 'on' : ''}`} onClick={() => setFertilityTracking(!fertilityTracking)}>
                     <div className="tog-knob" style={{ left: fertilityTracking ? '22px' : '2px' }}></div>
                   </div>
                   <div>
-                    <div style={{ fontFamily: "'Fredoka One', cursive", color: 'var(--acc)', fontSize: '.95rem' }}>Fertility Tracking 🌿</div>
-                    <div style={{ fontSize: '.75rem', color: 'var(--muted)', marginTop: '3px', lineHeight: '1.5' }}>Track your fertile window, ovulation day, and get fertility-related insights. You can turn this off at any time. Your data is never deleted.</div>
+                    <div style={{ fontSize: '.95rem' }} className="pref-title-text">Fertility Tracking 🌿</div>
+                    <div style={{ fontSize: '.75rem', color: 'var(--muted)', marginTop: '3px', lineHeight: '1.5' }} className="sub-helper-text">Track your fertile window, ovulation day, and get fertility-related insights. You can turn this off at any time. Your data is never deleted.</div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Notifications */}
-            <div className="box">
+            <div className="box notifications-toggle-box">
               <div className="boxhdr">🔔 Notifications</div>
-              <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div className="body" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }} className="notification-rows-list">
                 {[
                   { key: 'period', label: 'Period reminder (2 days before)' },
                   { key: 'fertile', label: 'Fertile window starting' },
                   { key: 'dailyLog', label: 'Daily log reminder' },
                   { key: 'meds', label: 'Medication reminders' }
                 ].map(n => (
-                  <div key={n.key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 0', borderBottom: n.key !== 'meds' ? '1px dotted rgba(255,105,180,.2)' : 'none' }}>
-                    <span style={{ fontSize: '.83rem', fontFamily: "'Nunito', sans-serif" }}>{n.label}</span>
+                  <div key={n.key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 0', borderBottom: n.key !== 'meds' ? '1px dotted rgba(255,105,180,.2)' : 'none' }} className="notification-row">
+                    <span style={{ fontSize: '.83rem', fontFamily: 'inherit' }} className="notification-label">{n.label}</span>
                     <div className={`tog ${notifications[n.key] ? 'on' : ''}`} onClick={() => setNotifications(prev => ({ ...prev, [n.key]: !prev[n.key] }))}>
                       <div className="tog-knob" style={{ left: notifications[n.key] ? '22px' : '2px' }}></div>
                     </div>
@@ -1135,9 +1283,9 @@ function App() {
             </div>
 
             {/* Data options */}
-            <div className="box">
+            <div className="box settings-data-box">
               <div className="boxhdr">🗂 Data</div>
-              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <div className="body" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }} className="data-btns-row">
                 <button className="btn sm" onClick={() => setActiveTab('import')}>📥 Import Data</button>
                 <button className="btn sm" onClick={() => setActiveTab('export')}>📤 Export CSV</button>
                 <button className="btn sm" onClick={() => setActiveTab('export')}>📄 Doctor Report PDF</button>
@@ -1145,10 +1293,128 @@ function App() {
             </div>
             <div className="div">♡ ♡ ♡</div>
           </div>
-        )}
+        );
+      default:
+        return null;
+    }
+  };
 
-      </div>
-    </>
+  return (
+    <div className={`app-container theme-${theme}`}>
+      <ThemeShader theme={theme} />
+
+      {theme !== 'matrix' ? (
+        <>
+          {/* SAKURA PINK NAV */}
+          {theme === 'sakura' && (
+            <nav className="topnav">
+              <span className="logo">🌸 HANASAKU</span>
+              {tabsList.map(tab => (
+                <button
+                  key={tab.id}
+                  className={`tab ${activeTab === tab.id ? 'on' : ''}`}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                >
+                  {tab.id === 'dash' ? `🌸 ${tab.label}` : tab.id === 'cal' ? `📅 ${tab.label}` : tab.id === 'log' ? `📝 ${tab.label}` : tab.id === 'insights' ? `📊 ${tab.label}` : tab.id === 'meds' ? `💊 ${tab.label}` : tab.id === 'partner' ? `💑 ${tab.label}` : tab.id === 'import' ? `📥 ${tab.label}` : tab.id === 'export' ? `📤 ${tab.label}` : tab.id === 'learn' ? `📚 ${tab.label}` : tab.id === 'wellness' ? `🌿 ${tab.label}` : `⚙️ ${tab.label}`}
+                </button>
+              ))}
+            </nav>
+          )}
+
+          {/* CYBER GRAPE SPACEHEY NAV */}
+          {theme === 'grape' && (
+            <div className="spacehey-nav-container">
+              <header className="spacehey-header">
+                <div className="spacehey-topbar">
+                  <span className="spacehey-logo">
+                    hanasaku <span style={{ fontSize: '0.72rem', fontWeight: 'normal', opacity: 0.8 }} className="spacehey-logo-tagline">a space for cycle tracking</span>
+                  </span>
+                  <div className="spacehey-search">
+                    <label style={{ fontSize: '0.75rem', color: '#fff', marginRight: '5px' }}>Search Users:</label>
+                    <input type="text" className="spacehey-search-input" placeholder="Search..." disabled />
+                    <button className="spacehey-search-btn" onClick={() => alert('Search (demo mode)')}>Search</button>
+                  </div>
+                  <div className="spacehey-links-right">
+                    <span className="spacehey-help">Help | LogOut</span>
+                  </div>
+                </div>
+                <nav className="spacehey-subnav">
+                  {tabsList.map((tab, idx, arr) => (
+                    <span key={tab.id}>
+                      <button
+                        className={`spacehey-navlink ${activeTab === tab.id ? 'active' : ''}`}
+                        onClick={() => {
+                          setActiveTab(tab.id);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                      >
+                        {tab.short}
+                      </button>
+                      {idx < arr.length - 1 && <span className="spacehey-divider"> | </span>}
+                    </span>
+                  ))}
+                </nav>
+              </header>
+            </div>
+          )}
+
+          {/* MAIN WRAPPER FOR SAKURA/GRAPE */}
+          <div className="wrap">
+            {renderActiveTabContent()}
+          </div>
+        </>
+      ) : (
+        /* MATRIX cyber-terminal browser mockup layout */
+        <div className="wrap">
+          <div className="matrix-browser-window">
+            {/* Browser header */}
+            <div className="matrix-titlebar">
+              <span className="matrix-title">📟 Hanasaku Web Browser v1.0 [Secure Connection]</span>
+              <div className="matrix-window-controls">
+                <span onClick={() => alert('Minimize (demo)')}>-</span>
+                <span onClick={() => alert('Maximize (demo)')}>[ ]</span>
+                <span style={{ color: '#ff4444' }} onClick={() => alert('Close (demo)')}>X</span>
+              </div>
+            </div>
+            
+            <div className="matrix-addressbar-row">
+              <button className="matrix-address-btn" onClick={() => alert('Back (demo)')}>&lt;</button>
+              <button className="matrix-address-btn" onClick={() => alert('Forward (demo)')}>&gt;</button>
+              <button className="matrix-address-btn" onClick={() => alert('Reload (demo)')}>⟳</button>
+              <div className="matrix-url-bar">
+                <span className="matrix-url-protocol">https://</span>
+                <span className="matrix-url-host">hanasaku.com/</span>
+                <span className="matrix-url-path">{activeTab}</span>
+              </div>
+            </div>
+
+            {/* Matrix Tab Buttons */}
+            <nav className="matrix-tabs">
+              {tabsList.map(tab => (
+                <button
+                  key={tab.id}
+                  className={`matrix-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                >
+                  &gt; {tab.matrixLabel}
+                </button>
+              ))}
+            </nav>
+
+            {/* Browser window body */}
+            <div className="matrix-window-body">
+              {renderActiveTabContent()}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
