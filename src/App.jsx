@@ -370,7 +370,7 @@ function App() {
         return (
           <div>
             <div style={{ marginBottom: '12px' }} className="dash-welcome-row">
-              <h1 className="glow welcome-text" style={{ fontSize: '1.45rem' }}>Welcome back, Priya! 🌸</h1>
+              <h1 className="glow welcome-text" style={{ fontSize: '1.45rem' }}>Welcome back, Hana! 🌸</h1>
               <div className="current-date-text" style={{ color: 'var(--muted)', fontSize: '.82rem', marginTop: '2px' }}>Thursday, June 12, 2025</div>
             </div>
             <div className="div">✦ ─── ✦ ─── ✦</div>
@@ -379,7 +379,7 @@ function App() {
               {/* LEFT SIDEBAR */}
               <aside className="sidebar-aside">
                 <div className="box profile-box">
-                  <div className="boxhdr">🌸 Priya</div>
+                  <div className="boxhdr">🌸 Hana</div>
                   <div className="body" style={{ textAlign: 'center' }}>
                     <div className="profile-pic-container" style={{ width: '78px', height: '78px', borderRadius: '4px', border: '3px solid var(--acc)', boxShadow: '0 0 14px var(--glow)', margin: '0 auto 8px', background: 'var(--inp)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem' }}>🌸</div>
                     <div className="badge online-badge" style={{ justifyContent: 'center', color: '#00ff88', marginBottom: '8px' }}>

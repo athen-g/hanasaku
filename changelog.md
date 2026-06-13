@@ -13,6 +13,7 @@ All notable changes to the Hanasaku Cycle Tracker project will be documented in 
 
 ### Changed
 - **Content Area Width Fix**: Expanded layout wrap maximum width from `1100px` to `1400px` (utilizing `96%` viewport width) to resolve excessive empty space on the left and right sides of large displays.
+- **User Profile Renaming**: Updated default user name from "Priya" to "Hana" in the dashboard welcome text and sidebar profile header as requested.
 
 ### Fixed
 - **JSX Compilation Errors**: Fixed 11 compilation issues in [src/App.jsx](file:///e:/hanasaku/src/App.jsx) caused by duplicate `className` declarations. All duplicate class declarations have been cleanly merged (e.g., `className="body ..."`).
