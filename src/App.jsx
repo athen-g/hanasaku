@@ -21,15 +21,15 @@ const themes = {
     tile: '%239966ff',
     hdr: '#391c5c'
   },
-  matrix: {
-    acc: '#39FF14',
-    acc2: '#008000',
-    bg: '#000000',
-    inp: '#001000',
-    txt: '#C8FFB8',
-    muted: '#80FF60',
-    tile: '%2339FF14',
-    hdr: '#000000'
+  kuromi: {
+    acc: '#ff66cc',
+    acc2: '#b30086',
+    bg: '#0f0f12',
+    inp: '#1c0d1e',
+    txt: '#ffe6f2',
+    muted: '#ff99cc',
+    tile: '%23ff66cc',
+    hdr: '#1c0d1e'
   }
 };
 
@@ -108,10 +108,24 @@ function ThemeShader({ theme }) {
       });
     }
 
-    // Matrix digital rain
-    const fontSize = 14;
-    let columns = Math.floor(width / fontSize) + 1;
-    let matrixDrops = Array(columns).fill(1);
+    // Kuromi floating particles
+    let kuromiParticles = [];
+    const maxKuromi = 35;
+    for (let i = 0; i < maxKuromi; i++) {
+      kuromiParticles.push({
+        x: Math.random() * width,
+        y: Math.random() * height - height,
+        type: ['sparkle', 'heart', 'skull'][Math.floor(Math.random() * 3)],
+        size: Math.random() * 5 + 4,
+        speedY: Math.random() * 0.6 + 0.4,
+        swaySpeed: Math.random() * 0.02 + 0.01,
+        swayAngle: Math.random() * Math.PI * 2,
+        swayWidth: Math.random() * 0.5 + 0.2,
+        rotSpeed: Math.random() * 0.02 - 0.01,
+        rotAngle: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.5 + 0.4
+      });
+    }
 
     const draw = () => {
       width = canvas.width;
@@ -182,41 +196,94 @@ function ThemeShader({ theme }) {
             s.speed = Math.random() * 0.4 + 0.2;
           }
         });
-      } else if (theme === 'matrix') {
-        // Digital rain background
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
-        ctx.fillRect(0, 0, width, height);
-
-        ctx.fillStyle = '#39FF14';
-        ctx.font = `bold ${fontSize}px monospace`;
-
-        const currentColumns = Math.floor(width / fontSize) + 1;
-        if (currentColumns > matrixDrops.length) {
-          const diff = currentColumns - matrixDrops.length;
-          const newDrops = Array(diff).fill(1);
-          matrixDrops = [...matrixDrops, ...newDrops];
-        }
-
-        matrixDrops.forEach((y, i) => {
-          const text = Math.random() > 0.4
-            ? String.fromCharCode(0x30A0 + Math.random() * 96)
-            : Math.floor(Math.random() * 10).toString();
+      } else if (theme === 'kuromi') {
+        ctx.clearRect(0, 0, width, height);
+        kuromiParticles.forEach(p => {
+          ctx.save();
+          ctx.globalAlpha = p.opacity;
           
-          const x = i * fontSize;
-          
-          // Flash top code white
-          if (Math.random() > 0.98) {
-            ctx.fillStyle = '#FFFFFF';
-          } else {
-            ctx.fillStyle = '#39FF14';
+          if (p.type === 'sparkle') {
+            ctx.beginPath();
+            ctx.strokeStyle = '#ff66cc';
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(p.x - p.size, p.y);
+            ctx.lineTo(p.x + p.size, p.y);
+            ctx.moveTo(p.x, p.y - p.size);
+            ctx.lineTo(p.x, p.y + p.size);
+            ctx.stroke();
+          } else if (p.type === 'heart') {
+            ctx.beginPath();
+            ctx.fillStyle = '#b30086';
+            ctx.strokeStyle = '#ff66cc';
+            ctx.lineWidth = 1;
+            const x = p.x, y = p.y, sz = p.size;
+            ctx.moveTo(x, y + sz / 4);
+            ctx.bezierCurveTo(x, y - sz / 2, x - sz, y - sz / 2, x - sz, y + sz / 4);
+            ctx.bezierCurveTo(x - sz, y + sz * 0.9, x, y + sz * 1.3, x, y + sz * 1.5);
+            ctx.bezierCurveTo(x, y + sz * 1.3, x + sz, y + sz * 0.9, x + sz, y + sz / 4);
+            ctx.bezierCurveTo(x + sz, y - sz / 2, x, y - sz / 2, x, y + sz / 4);
+            ctx.fill();
+            ctx.stroke();
+          } else if (p.type === 'skull') {
+            const sx = p.x, sy = p.y, sz = p.size;
+            
+            // Skull main head circle
+            ctx.beginPath();
+            ctx.fillStyle = '#ffe6f2';
+            ctx.strokeStyle = '#ff66cc';
+            ctx.lineWidth = 1;
+            ctx.arc(sx, sy, sz, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Skull jaw rectangle
+            ctx.beginPath();
+            ctx.fillStyle = '#ffe6f2';
+            ctx.strokeStyle = '#ff66cc';
+            ctx.rect(sx - sz * 0.5, sy + sz * 0.4, sz, sz * 0.6);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Teeth marks
+            ctx.beginPath();
+            ctx.strokeStyle = '#ff66cc';
+            ctx.moveTo(sx - sz * 0.2, sy + sz * 0.7);
+            ctx.lineTo(sx - sz * 0.2, sy + sz * 0.95);
+            ctx.moveTo(sx, sy + sz * 0.7);
+            ctx.lineTo(sx, sy + sz * 0.95);
+            ctx.moveTo(sx + sz * 0.2, sy + sz * 0.7);
+            ctx.lineTo(sx + sz * 0.2, sy + sz * 0.95);
+            ctx.stroke();
+
+            // Black eyes
+            ctx.beginPath();
+            ctx.fillStyle = '#1c0d1e';
+            ctx.arc(sx - sz * 0.35, sy + sz * 0.1, sz * 0.25, 0, Math.PI * 2);
+            ctx.arc(sx + sz * 0.35, sy + sz * 0.1, sz * 0.25, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Nose cavity
+            ctx.beginPath();
+            ctx.fillStyle = '#1c0d1e';
+            ctx.moveTo(sx, sy + sz * 0.35);
+            ctx.lineTo(sx - sz * 0.1, sy + sz * 0.55);
+            ctx.lineTo(sx + sz * 0.1, sy + sz * 0.55);
+            ctx.closePath();
+            ctx.fill();
           }
-          
-          ctx.fillText(text, x, y * fontSize);
 
-          if (y * fontSize > height && Math.random() > 0.975) {
-            matrixDrops[i] = 0;
+          ctx.restore();
+
+          p.y += p.speedY;
+          p.x += Math.sin(p.swayAngle) * p.swayWidth;
+          p.swayAngle += p.swaySpeed;
+          p.rotAngle += p.rotSpeed;
+
+          if (p.y > height + 20) {
+            p.y = -20;
+            p.x = Math.random() * width;
+            p.speedY = Math.random() * 0.6 + 0.4;
           }
-          matrixDrops[i]++;
         });
       }
 
@@ -296,7 +363,7 @@ function App() {
     r.setProperty('--muted', t.muted);
     r.setProperty('--glow', t.acc + '80');
     r.setProperty('--hdr', t.hdr);
-    r.setProperty('--card', theme === 'sakura' ? 'rgba(13, 0, 16, 0.94)' : theme === 'grape' ? 'rgba(30, 16, 48, 0.94)' : 'rgba(0, 0, 0, 0.94)');
+    r.setProperty('--card', theme === 'sakura' ? 'rgba(13, 0, 16, 0.94)' : theme === 'grape' ? 'rgba(30, 16, 48, 0.94)' : theme === 'kuromi' ? 'rgba(28, 13, 30, 0.94)' : 'rgba(0, 0, 0, 0.94)');
     
     // Body background details managed via CSS theme classes
     document.body.className = `theme-body-${theme}`;
@@ -350,17 +417,17 @@ function App() {
 
   // Tab mapping helper
   const tabsList = [
-    { id: 'dash', label: 'Dashboard', short: 'Home', matrixLabel: 'DASHBOARD' },
-    { id: 'cal', label: 'Calendar', short: 'Calendar', matrixLabel: 'CALENDAR' },
-    { id: 'log', label: 'Daily Log', short: 'Daily Log', matrixLabel: 'DAILY_LOG' },
-    { id: 'insights', label: 'Insights', short: 'Insights', matrixLabel: 'INSIGHTS' },
-    { id: 'meds', label: 'Medications', short: 'Meds', matrixLabel: 'MEDICATIONS' },
-    { id: 'partner', label: 'Partner', short: 'Partner', matrixLabel: 'PARTNER' },
-    { id: 'import', label: 'Import', short: 'Import', matrixLabel: 'IMPORT' },
-    { id: 'export', label: 'Export', short: 'Export', matrixLabel: 'EXPORT' },
-    { id: 'learn', label: 'Learn', short: 'Learn', matrixLabel: 'LEARN' },
-    { id: 'wellness', label: 'Wellness', short: 'Wellness', matrixLabel: 'WELLNESS' },
-    { id: 'settings', label: 'Settings', short: 'Settings', matrixLabel: 'SETTINGS' }
+    { id: 'dash', label: 'Dashboard', short: 'Home', kuromiLabel: 'HOME' },
+    { id: 'cal', label: 'Calendar', short: 'Calendar', kuromiLabel: 'CALENDAR' },
+    { id: 'log', label: 'Daily Log', short: 'Daily Log', kuromiLabel: 'DAILY LOG' },
+    { id: 'insights', label: 'Insights', short: 'Insights', kuromiLabel: 'INSIGHTS' },
+    { id: 'meds', label: 'Medications', short: 'Meds', kuromiLabel: 'MEDS' },
+    { id: 'partner', label: 'Partner', short: 'Partner', kuromiLabel: 'PARTNER' },
+    { id: 'import', label: 'Import', short: 'Import', kuromiLabel: 'IMPORT' },
+    { id: 'export', label: 'Export', short: 'Export', kuromiLabel: 'EXPORT' },
+    { id: 'learn', label: 'Learn', short: 'Learn', kuromiLabel: 'LEARN' },
+    { id: 'wellness', label: 'Wellness', short: 'Wellness', kuromiLabel: 'WELLNESS' },
+    { id: 'settings', label: 'Settings', short: 'Settings', kuromiLabel: 'SETTINGS' }
   ];
 
   // Core view content mapper to avoid redundant page checks
@@ -1226,7 +1293,7 @@ function App() {
               <div className="body theme-btn-row" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <button className={theme === 'sakura' ? 'btn' : 'btn ghost'} onClick={() => setTheme('sakura')}>🌸 Sakura Pink</button>
                 <button className={theme === 'grape' ? 'btn' : 'btn ghost'} onClick={() => setTheme('grape')}>💜 Cyber Grape</button>
-                <button className={theme === 'matrix' ? 'btn' : 'btn ghost'} onClick={() => setTheme('matrix')}>💚 Matrix Green</button>
+                <button className={theme === 'kuromi' ? 'btn' : 'btn ghost'} onClick={() => setTheme('kuromi')}>🖤 Kuromi</button>
               </div>
             </div>
 
@@ -1303,7 +1370,7 @@ function App() {
     <div className={`app-container theme-${theme}`}>
       <ThemeShader theme={theme} />
 
-      {theme !== 'matrix' ? (
+      {theme !== 'kuromi' ? (
         <>
           {/* SAKURA PINK NAV */}
           {theme === 'sakura' && (
@@ -1367,50 +1434,109 @@ function App() {
           </div>
         </>
       ) : (
-        /* MATRIX cyber-terminal browser mockup layout */
+        /* KUROMI MySpace-style layout */
         <div className="wrap">
-          <div className="matrix-browser-window">
-            {/* Browser header */}
-            <div className="matrix-titlebar">
-              <span className="matrix-title">📟 Hanasaku Web Browser v1.0 [Secure Connection]</span>
-              <div className="matrix-window-controls">
-                <span onClick={() => alert('Minimize (demo)')}>-</span>
-                <span onClick={() => alert('Maximize (demo)')}>[ ]</span>
-                <span style={{ color: '#ff4444' }} onClick={() => alert('Close (demo)')}>X</span>
+          <header className="kuromi-header">
+            {/* Top row */}
+            <div className="kuromi-topbar">
+              <span className="kuromi-logo">FriendProject</span>
+              <div className="kuromi-search">
+                <input type="text" className="kuromi-search-input" placeholder="Search..." disabled />
+                <select className="kuromi-search-select" defaultValue="people">
+                  <option value="people">People 🌟</option>
+                </select>
+                <button className="kuromi-search-btn" onClick={() => alert('Search (demo mode)')}>Search</button>
+              </div>
+              <div className="kuromi-header-right">
+                <span>My Account</span> | <span>Sign Out</span>
               </div>
             </div>
             
-            <div className="matrix-addressbar-row">
-              <button className="matrix-address-btn" onClick={() => alert('Back (demo)')}>&lt;</button>
-              <button className="matrix-address-btn" onClick={() => alert('Forward (demo)')}>&gt;</button>
-              <button className="matrix-address-btn" onClick={() => alert('Reload (demo)')}>⟳</button>
-              <div className="matrix-url-bar">
-                <span className="matrix-url-protocol">https://</span>
-                <span className="matrix-url-host">hanasaku.com/</span>
-                <span className="matrix-url-path">{activeTab}</span>
-              </div>
-            </div>
-
-            {/* Matrix Tab Buttons */}
-            <nav className="matrix-tabs">
-              {tabsList.map(tab => (
-                <button
-                  key={tab.id}
-                  className={`matrix-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                >
-                  &gt; {tab.matrixLabel}
-                </button>
+            {/* Navigation row */}
+            <nav className="kuromi-subnav">
+              {tabsList.map((tab, idx, arr) => (
+                <span key={tab.id}>
+                  <button
+                    className={`kuromi-navlink ${activeTab === tab.id ? 'active' : ''}`}
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                  >
+                    {tab.short}
+                  </button>
+                  {idx < arr.length - 1 && <span className="kuromi-divider"> | </span>}
+                </span>
               ))}
             </nav>
+          </header>
 
-            {/* Browser window body */}
-            <div className="matrix-window-body">
+          <div className="kuromi-profile-layout">
+            {/* Left sidebar column */}
+            <aside className="kuromi-sidebar">
+              {/* Profile Card */}
+              <div className="box">
+                <div className="boxhdr">Luciana (Hana)</div>
+                <div className="body" style={{ textAlign: 'center', padding: '12px' }}>
+                  <div className="kuromi-avatar-container">
+                    <img 
+                      src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&q=80&w=150" 
+                      alt="Hana avatar" 
+                      className="kuromi-avatar" 
+                      onError={(e) => {
+                        e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231c0d1e'/%3E%3Ccircle cx='50' cy='45' r='20' fill='%23ff66cc'/%3E%3Ctext x='50' y='85' text-anchor='middle' font-family='sans-serif' font-size='10' fill='%23ffe6f2'%3E🖤 Hana 🖤%3C/text%3E%3C/svg%3E";
+                      }}
+                    />
+                  </div>
+                  <div className="kuromi-profile-quick-stats">
+                    <p style={{ fontWeight: 'bold' }}>Female</p>
+                    <p>22 years old</p>
+                    <p>Japan</p>
+                    <div className="online-now" style={{ marginTop: '8px' }}>
+                      <span className="online-pulse"></span> Online Now!
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Contacting Box */}
+              <div className="box contacting-box">
+                <div className="boxhdr">Contacting Hana</div>
+                <div className="body contacting-links-grid">
+                  <span className="contact-link" onClick={() => alert('Demo action: Send Message')}>✉️ Send Message</span>
+                  <span className="contact-link" onClick={() => alert('Demo action: Add to Friends')}>➕ Add to Friends</span>
+                  <span className="contact-link" onClick={() => alert('Demo action: Add to Favorites')}>⭐ Add to Favorites</span>
+                  <span className="contact-link" onClick={() => alert('Demo action: Block User')}>🚫 Block User</span>
+                </div>
+              </div>
+
+              {/* Interests Box */}
+              <div className="box interests-box">
+                <div className="boxhdr">Hana's Interests</div>
+                <div className="body" style={{ textAlign: 'left', fontSize: '0.8rem', lineHeight: '1.4', padding: '12px' }}>
+                  <p><strong>Music:</strong> play date by melanie martinez, Mild High Club, gothic synth, retro jpop</p>
+                  <p style={{ marginTop: '8px' }}><strong>Movies:</strong> horror movies, anime, dark fantasy</p>
+                  <p style={{ marginTop: '8px' }}><strong>Groups:</strong> Cycle Trackers, Sanrio Lovers, Gothic Cute Coven</p>
+                </div>
+              </div>
+
+              {/* Details Box */}
+              <div className="box details-box">
+                <div className="boxhdr">Hana's Details</div>
+                <div className="body" style={{ textAlign: 'left', fontSize: '0.78rem', lineHeight: '1.5', padding: '12px' }}>
+                  <p><strong>Here for:</strong> Friends, Cycle Tracker Support</p>
+                  <p><strong>Status:</strong> Tracking Cycle</p>
+                  <p><strong>Orientation:</strong> Queer</p>
+                  <p><strong>Body type:</strong> Slim</p>
+                  <p><strong>Member Since:</strong> Apr 2026</p>
+                </div>
+              </div>
+            </aside>
+
+            {/* Right main workspace column */}
+            <main className="kuromi-main">
               {renderActiveTabContent()}
-            </div>
+            </main>
           </div>
         </div>
       )}

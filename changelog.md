@@ -2,6 +2,18 @@
 
 All notable changes to the Hanasaku Cycle Tracker project will be documented in this file.
 
+## [1.2.0] - 2026-06-13
+
+### Added
+- **Kuromi Gothic-Cute Theme**: Replaced the Matrix Green theme with a high-fidelity retro MySpace/FriendProject layout inspired by gothic cute design aesthetics:
+  - **Tileable Background**: Custom-generated dark gothic repeating wallpaper (`kuromi_bg.png`) featuring cute character icons, skulls, hearts, and crossbones.
+  - **Layout Wrap**: Integrated a retro dual-column profile layout (grid with 280px left sidebar and flexible main container).
+  - **Navigation Header**: Custom MySpace/FriendProject navigation top bar with logo, account shortcuts, and text-based sub-menus.
+  - **Profile Sidebar**: Left-hand sidebar displaying Hana's details table (female, 22, Japan, member since 2026), customized interests lists (Music, Movies, Groups), contacting quick links, and a pulse-green "Online Now!" indicator.
+  - **Canvas Shader Animation**: Integrated floating particles in `ThemeShader` dynamically drawing neon-pink sparkles, purple gothic hearts, and light-pink cute skulls drifting down.
+  - **Theme Colors & Styles**: Gothic charcoal backgrounds, thick `3px solid #ff66cc` neon pink borders, serif Georgia headers, and reverse-color hover button states.
+  - **Mobile Adaptations**: Responsive column collapsing (sidebar stacks under main content) and horizontal tab scroll views.
+
 ## [1.1.0] - 2026-06-12
 
 ### Added
