@@ -1097,6 +1097,10 @@ body.theme-body-kuromi {
   margin-top: 14px;
 }
 
+.kuromi-profile-layout.no-sidebar {
+  grid-template-columns: 1fr;
+}
+
 /* FriendProject navigation header bar styles */
 .kuromi-header {
   background: #000;

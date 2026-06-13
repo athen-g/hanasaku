@@ -1471,67 +1471,59 @@ function App() {
             </nav>
           </header>
 
-          <div className="kuromi-profile-layout">
+          <div className={`kuromi-profile-layout ${activeTab === 'dash' ? 'no-sidebar' : ''}`}>
             {/* Left sidebar column */}
-            <aside className="kuromi-sidebar">
-              {/* Profile Card */}
-              <div className="box">
-                <div className="boxhdr">Luciana (Hana)</div>
-                <div className="body" style={{ textAlign: 'center', padding: '12px' }}>
-                  <div className="kuromi-avatar-container">
-                    <img 
-                      src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&q=80&w=150" 
-                      alt="Hana avatar" 
-                      className="kuromi-avatar" 
-                      onError={(e) => {
-                        e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231c0d1e'/%3E%3Ccircle cx='50' cy='45' r='20' fill='%23ff66cc'/%3E%3Ctext x='50' y='85' text-anchor='middle' font-family='sans-serif' font-size='10' fill='%23ffe6f2'%3E🖤 Hana 🖤%3C/text%3E%3C/svg%3E";
-                      }}
-                    />
-                  </div>
-                  <div className="kuromi-profile-quick-stats">
-                    <p style={{ fontWeight: 'bold' }}>Female</p>
-                    <p>22 years old</p>
-                    <p>Japan</p>
-                    <div className="online-now" style={{ marginTop: '8px' }}>
-                      <span className="online-pulse"></span> Online Now!
+            {activeTab !== 'dash' && (
+              <aside className="kuromi-sidebar">
+                {/* Profile Card */}
+                <div className="box">
+                  <div className="boxhdr">Hana</div>
+                  <div className="body" style={{ textAlign: 'center', padding: '12px' }}>
+                    <div className="kuromi-profile-quick-stats">
+                      <p style={{ fontWeight: 'bold' }}>Female</p>
+                      <p>22 years old</p>
+                      <p>Japan</p>
+                      <div className="online-now" style={{ marginTop: '8px' }}>
+                        <span className="online-pulse"></span> Online Now!
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Contacting Box */}
-              <div className="box contacting-box">
-                <div className="boxhdr">Contacting Hana</div>
-                <div className="body contacting-links-grid">
-                  <span className="contact-link" onClick={() => alert('Demo action: Send Message')}>✉️ Send Message</span>
-                  <span className="contact-link" onClick={() => alert('Demo action: Add to Friends')}>➕ Add to Friends</span>
-                  <span className="contact-link" onClick={() => alert('Demo action: Add to Favorites')}>⭐ Add to Favorites</span>
-                  <span className="contact-link" onClick={() => alert('Demo action: Block User')}>🚫 Block User</span>
+                {/* Contacting Box */}
+                <div className="box contacting-box">
+                  <div className="boxhdr">Contacting Hana</div>
+                  <div className="body contacting-links-grid">
+                    <span className="contact-link" onClick={() => alert('Demo action: Send Message')}>✉️ Send Message</span>
+                    <span className="contact-link" onClick={() => alert('Demo action: Add to Friends')}>➕ Add to Friends</span>
+                    <span className="contact-link" onClick={() => alert('Demo action: Add to Favorites')}>⭐ Add to Favorites</span>
+                    <span className="contact-link" onClick={() => alert('Demo action: Block User')}>🚫 Block User</span>
+                  </div>
                 </div>
-              </div>
 
-              {/* Interests Box */}
-              <div className="box interests-box">
-                <div className="boxhdr">Hana's Interests</div>
-                <div className="body" style={{ textAlign: 'left', fontSize: '0.8rem', lineHeight: '1.4', padding: '12px' }}>
-                  <p><strong>Music:</strong> play date by melanie martinez, Mild High Club, gothic synth, retro jpop</p>
-                  <p style={{ marginTop: '8px' }}><strong>Movies:</strong> horror movies, anime, dark fantasy</p>
-                  <p style={{ marginTop: '8px' }}><strong>Groups:</strong> Cycle Trackers, Sanrio Lovers, Gothic Cute Coven</p>
+                {/* Interests Box */}
+                <div className="box interests-box">
+                  <div className="boxhdr">Hana's Interests</div>
+                  <div className="body" style={{ textAlign: 'left', fontSize: '0.8rem', lineHeight: '1.4', padding: '12px' }}>
+                    <p><strong>Music:</strong> play date by melanie martinez, Mild High Club, gothic synth, retro jpop</p>
+                    <p style={{ marginTop: '8px' }}><strong>Movies:</strong> horror movies, anime, dark fantasy</p>
+                    <p style={{ marginTop: '8px' }}><strong>Groups:</strong> Cycle Trackers, Sanrio Lovers, Gothic Cute Coven</p>
+                  </div>
                 </div>
-              </div>
 
-              {/* Details Box */}
-              <div className="box details-box">
-                <div className="boxhdr">Hana's Details</div>
-                <div className="body" style={{ textAlign: 'left', fontSize: '0.78rem', lineHeight: '1.5', padding: '12px' }}>
-                  <p><strong>Here for:</strong> Friends, Cycle Tracker Support</p>
-                  <p><strong>Status:</strong> Tracking Cycle</p>
-                  <p><strong>Orientation:</strong> Queer</p>
-                  <p><strong>Body type:</strong> Slim</p>
-                  <p><strong>Member Since:</strong> Apr 2026</p>
+                {/* Details Box */}
+                <div className="box details-box">
+                  <div className="boxhdr">Hana's Details</div>
+                  <div className="body" style={{ textAlign: 'left', fontSize: '0.78rem', lineHeight: '1.5', padding: '12px' }}>
+                    <p><strong>Here for:</strong> Friends, Cycle Tracker Support</p>
+                    <p><strong>Status:</strong> Tracking Cycle</p>
+                    <p><strong>Orientation:</strong> Queer</p>
+                    <p><strong>Body type:</strong> Slim</p>
+                    <p><strong>Member Since:</strong> Apr 2026</p>
+                  </div>
                 </div>
-              </div>
-            </aside>
+              </aside>
+            )}
 
             {/* Right main workspace column */}
             <main className="kuromi-main">
