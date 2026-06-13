@@ -1475,52 +1475,35 @@ function App() {
             {/* Left sidebar column */}
             {activeTab !== 'dash' && (
               <aside className="kuromi-sidebar">
-                {/* Profile Card */}
-                <div className="box">
-                  <div className="boxhdr">Hana</div>
+                <div className="box profile-box">
+                  <div className="boxhdr">🌸 Hana</div>
                   <div className="body" style={{ textAlign: 'center', padding: '12px' }}>
-                    <div className="kuromi-profile-quick-stats">
-                      <p style={{ fontWeight: 'bold' }}>Female</p>
-                      <p>22 years old</p>
-                      <p>Japan</p>
-                      <div className="online-now" style={{ marginTop: '8px' }}>
-                        <span className="online-pulse"></span> Online Now!
-                      </div>
+                    <div className="profile-pic-container" style={{ width: '78px', height: '78px', borderRadius: '4px', border: '3px solid var(--acc)', boxShadow: '0 0 14px var(--glow)', margin: '0 auto 8px', background: 'var(--inp)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem' }}>🌸</div>
+                    <div className="badge online-badge" style={{ justifyContent: 'center', color: '#00ff88', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span className="online-dot" style={{ width: '8px', height: '8px', background: '#00ff88', borderRadius: '50%', display: 'inline-block' }}></span>&nbsp;ONLINE
                     </div>
+                    <div><span className="phase ov">⭐ Ovulation Phase</span></div>
+                    <div className="phase-desc-sub" style={{ fontSize: '.7rem', color: 'var(--muted)', marginTop: '6px' }}>Day 14 · 14 days until period</div>
                   </div>
                 </div>
-
-                {/* Contacting Box */}
-                <div className="box contacting-box">
-                  <div className="boxhdr">Contacting Hana</div>
-                  <div className="body contacting-links-grid">
-                    <span className="contact-link" onClick={() => alert('Demo action: Send Message')}>✉️ Send Message</span>
-                    <span className="contact-link" onClick={() => alert('Demo action: Add to Friends')}>➕ Add to Friends</span>
-                    <span className="contact-link" onClick={() => alert('Demo action: Add to Favorites')}>⭐ Add to Favorites</span>
-                    <span className="contact-link" onClick={() => alert('Demo action: Block User')}>🚫 Block User</span>
+                <div className="div sidebar-heart-divider">♡ ♡ ♡</div>
+                <div className="box links-box">
+                  <div className="boxhdr">★ Quick Links</div>
+                  <div className="body" style={{ padding: '8px 12px' }}>
+                    <button className={`slink ${activeTab === 'dash' ? 'on' : ''}`} onClick={() => { setActiveTab('dash'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>🌸 Dashboard</button>
+                    <button className={`slink ${activeTab === 'cal' ? 'on' : ''}`} onClick={() => { setActiveTab('cal'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>📅 Calendar</button>
+                    <button className={`slink ${activeTab === 'log' ? 'on' : ''}`} onClick={() => { setActiveTab('log'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>📝 Daily Log</button>
+                    <button className={`slink ${activeTab === 'insights' ? 'on' : ''}`} onClick={() => { setActiveTab('insights'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>📊 Insights</button>
+                    <button className={`slink ${activeTab === 'meds' ? 'on' : ''}`} onClick={() => { setActiveTab('meds'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>💊 Medications</button>
+                    <button className={`slink ${activeTab === 'learn' ? 'on' : ''}`} onClick={() => { setActiveTab('learn'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>📚 Learn</button>
+                    <button className={`slink ${activeTab === 'wellness' ? 'on' : ''}`} onClick={() => { setActiveTab('wellness'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>🌿 Wellness</button>
                   </div>
                 </div>
-
-                {/* Interests Box */}
-                <div className="box interests-box">
-                  <div className="boxhdr">Hana's Interests</div>
-                  <div className="body" style={{ textAlign: 'left', fontSize: '0.8rem', lineHeight: '1.4', padding: '12px' }}>
-                    <p><strong>Music:</strong> play date by melanie martinez, Mild High Club, gothic synth, retro jpop</p>
-                    <p style={{ marginTop: '8px' }}><strong>Movies:</strong> horror movies, anime, dark fantasy</p>
-                    <p style={{ marginTop: '8px' }}><strong>Groups:</strong> Cycle Trackers, Sanrio Lovers, Gothic Cute Coven</p>
-                  </div>
-                </div>
-
-                {/* Details Box */}
-                <div className="box details-box">
-                  <div className="boxhdr">Hana's Details</div>
-                  <div className="body" style={{ textAlign: 'left', fontSize: '0.78rem', lineHeight: '1.5', padding: '12px' }}>
-                    <p><strong>Here for:</strong> Friends, Cycle Tracker Support</p>
-                    <p><strong>Status:</strong> Tracking Cycle</p>
-                    <p><strong>Orientation:</strong> Queer</p>
-                    <p><strong>Body type:</strong> Slim</p>
-                    <p><strong>Member Since:</strong> Apr 2026</p>
-                  </div>
+                <div className="sidebar-ornament" style={{ textAlign: 'center', padding: '8px', fontSize: '.85rem', opacity: '.38' }}>🦋 ★ 🌸 ★ 🦋</div>
+                <div className="box banner-box" style={{ border: '1px solid var(--acc)', padding: '9px', textAlign: 'center', fontSize: '.68rem', color: 'var(--muted)', background: 'var(--card)', borderRadius: '2px' }}>
+                  <div style={{ fontSize: '.95rem', marginBottom: '4px', fontFamily: 'inherit' }}>Hanasaku 花咲く</div>
+                  Track your bloom 🌸<br />
+                  <div style={{ marginTop: '5px', opacity: '.6' }}>✦ ✧ ✦ ✧ ✦</div>
                 </div>
               </aside>
             )}
