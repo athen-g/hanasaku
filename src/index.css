@@ -23,6 +23,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   transition: background-color 0.3s ease;
+  color: var(--txt);
 }
 
 /* Dynamic background class helpers applied from App.jsx */
@@ -1444,4 +1445,29 @@ body.theme-body-kuromi {
   .theme-kuromi .boxhdr {
     font-size: 0.62rem;
   }
+}
+
+/* ── Custom Theme Cursors ── */
+/* Sakura Pink cursors */
+.theme-sakura, .theme-body-sakura {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' style='font-size: 24px;'><text y='24'>🌸</text></svg>") 0 0, auto;
+}
+.theme-sakura a, .theme-sakura button, .theme-sakura .btn, .theme-sakura .chip, .theme-sakura .slink, .theme-sakura input, .theme-sakura select, .theme-sakura textarea {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' style='font-size: 24px;'><text y='24'>💖</text></svg>") 0 0, pointer;
+}
+
+/* Cyber Grape cursors */
+.theme-grape, .theme-body-grape {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' style='font-size: 24px;'><text y='24'>✨</text></svg>") 0 0, auto;
+}
+.theme-grape a, .theme-grape button, .theme-grape .btn, .theme-grape .chip, .theme-grape .slink, .theme-grape input, .theme-grape select, .theme-grape textarea {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' style='font-size: 24px;'><text y='24'>💜</text></svg>") 0 0, pointer;
+}
+
+/* Kuromi cursors */
+.theme-kuromi, .theme-body-kuromi {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' style='font-size: 24px;'><text y='24'>😈</text></svg>") 0 0, auto;
+}
+.theme-kuromi a, .theme-kuromi button, .theme-kuromi .btn, .theme-kuromi .chip, .theme-kuromi .slink, .theme-kuromi .contact-link, .theme-kuromi input, .theme-kuromi select, .theme-kuromi textarea {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' style='font-size: 24px;'><text y='24'>🖤</text></svg>") 0 0, pointer;
 }
