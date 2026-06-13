@@ -1197,3 +1197,157 @@ body.theme-body-matrix {
   padding: 20px;
   background: #000;
 }
+
+/* =============================================================
+   ─── MOBILE RESPONSIVENESS OVERRIDES ───
+   ============================================================= */
+
+@media (max-width: 768px) {
+  /* Global wraps */
+  .wrap {
+    padding: 8px;
+    width: 100%;
+  }
+  
+  /* Matrix Browser layout for mobile */
+  .matrix-browser-window {
+    border-width: 2px;
+  }
+  .matrix-titlebar {
+    font-size: 0.5rem;
+    padding: 6px 8px;
+  }
+  .matrix-window-controls {
+    display: none;
+  }
+  .matrix-addressbar-row {
+    padding: 4px 8px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .matrix-address-btn {
+    padding: 2px 6px;
+    font-size: 0.75rem;
+  }
+  .matrix-url-bar {
+    font-size: 0.72rem;
+    padding: 2px 6px;
+    width: 100%;
+    order: 3;
+  }
+  .matrix-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .matrix-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .matrix-tab-btn {
+    padding: 8px 10px;
+    font-size: 0.45rem;
+    flex-shrink: 0;
+  }
+  .matrix-window-body {
+    padding: 8px;
+  }
+
+  /* Cyber Grape Layout for mobile */
+  .spacehey-topbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .spacehey-search {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .spacehey-search-input {
+    width: 130px;
+  }
+  .spacehey-links-right {
+    width: 100%;
+    text-align: center;
+  }
+  .spacehey-subnav {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    justify-content: flex-start;
+    padding: 4px 0;
+  }
+  .spacehey-subnav::-webkit-scrollbar {
+    display: none;
+  }
+  .spacehey-navlink {
+    font-size: 0.74rem;
+    padding: 2px 4px;
+    white-space: nowrap;
+  }
+
+  /* Calendar grids scale down */
+  .cal-hdr {
+    font-size: 0.62rem;
+    padding: 3px 1px;
+  }
+  .cal-day {
+    min-height: 42px;
+    padding: 2px;
+    font-size: 0.65rem;
+  }
+  .cal-day.today {
+    box-shadow: 0 0 5px var(--glow);
+  }
+  .cal-day .mk {
+    font-size: 0.65rem;
+  }
+
+  /* Mood grids */
+  .moodg {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Phase details cards columns */
+  .phase-card-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .fertility-log-fields {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  /* Article exercise details grid */
+  .article-phase-grid, .article-body div[style*="display:grid"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Partner columns grid */
+  .partner-columns-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Export blocks grid */
+  .export-options-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Ultra-small viewports */
+  .moodg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cal-day {
+    min-height: 36px;
+    font-size: 0.6rem;
+  }
+  .theme-matrix .boxhdr {
+    font-size: 0.62rem;
+  }
+}

@@ -13,6 +13,7 @@ All notable changes to the Hanasaku Cycle Tracker project will be documented in 
 
 ### Changed
 - **Content Area Width Fix**: Expanded layout wrap maximum width from `1100px` to `1400px` (utilizing `96%` viewport width) to resolve excessive empty space on the left and right sides of large displays.
+- **Mobile Responsiveness Overhaul**: Created mobile-first responsive layout rules for all three themes. Optimized top navigations (added horizontal-swipe scroll containers for Spacehey and Matrix tabs), centered top bar elements, adjusted grid stacks for cards and logging fields, and scaled down calendar cell sizes for small viewports.
 - **User Profile Renaming**: Updated default user name from "Priya" to "Hana" in the dashboard welcome text and sidebar profile header as requested.
 
 ### Fixed
